@@ -226,7 +226,28 @@ function Index() {
           <p className="mt-4 text-muted-foreground">
             Quer jogar, torcer ou patrocinar? Fale com a gente.
           </p>
-          <p className="mt-8 font-semibold">contato@seutime.com.br · (00) 00000-0000</p>
+          <a
+            href="mailto:aabrvphb@gmail.com"
+            className="mt-8 inline-block rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90"
+          >
+            aabrvphb@gmail.com
+          </a>
+          <div className="mt-8 grid gap-4 text-left sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-5">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Jairon Carvalho</p>
+              <p className="text-xs text-muted-foreground">Diretor Administrativo e Financeiro</p>
+              <a href="tel:+5586998039210" className="mt-2 block font-semibold transition hover:text-primary">
+                (86) 99803-9210
+              </a>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-5">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Raynna Viriato</p>
+              <p className="text-xs text-muted-foreground">Presidente</p>
+              <a href="tel:+5586988023604" className="mt-2 block font-semibold transition hover:text-primary">
+                (86) 98802-3604
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
