@@ -138,10 +138,10 @@ function Index() {
         <img
           src={fotoElenco.url}
           alt="Elenco completo da Associação Atlética Parnaíba Vôlei posando na quadra, em frente à rede"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[80%_50%] opacity-20 md:w-[72%] md:opacity-45"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-contain object-right opacity-20 md:w-[68%] md:opacity-45"
           style={{
-            maskImage: "radial-gradient(ellipse 75% 80% at 78% 48%, black 38%, transparent 82%)",
-            WebkitMaskImage: "radial-gradient(ellipse 75% 80% at 78% 48%, black 38%, transparent 82%)",
+            maskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 100%)",
+            WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 100%)",
           }}
         />
         {/* Véu escuro atrás do texto para manter a leitura */}
@@ -149,7 +149,7 @@ function Index() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 78%, transparent) 38%, transparent 72%)",
+              "linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 78%, transparent) 24%, transparent 48%)",
           }}
         />
 
