@@ -38,7 +38,8 @@ const campanhas = [
     ],
   },
 ];
-const elencoFem = [
+type Jogador = { n: number; nome: string; pos: string; foto?: string };
+const elencoFem: Jogador[] = [
   { n: 2, nome: "Ana Souza", pos: "Levantadora" },
   { n: 5, nome: "Juliana Ferreira", pos: "Ponteira" },
   { n: 8, nome: "Camila Rocha", pos: "Oposta" },
@@ -48,7 +49,7 @@ const elencoFem = [
   { n: 4, nome: "Gabriela Nunes", pos: "Líbero" },
   { n: 17, nome: "Mariana Costa", pos: "Oposta" },
 ];
-const elenco = [
+const elenco: Jogador[] = [
   { n: 1, nome: "Bruno Costa", pos: "Levantador" },
   { n: 7, nome: "Rafael Lima", pos: "Ponteiro" },
   { n: 9, nome: "Diego Alves", pos: "Oposto" },
@@ -191,13 +192,43 @@ function Index() {
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {lista.map((a) => (
-              <div key={a.n} className="group rounded-lg border border-border bg-background p-6 transition hover:border-primary">
-                <p className="font-display text-6xl text-accent transition group-hover:text-primary">{a.n}</p>
-                <p className="mt-2 font-semibold">{a.nome}</p>
-                <p className="text-sm text-muted-foreground">{a.pos}</p>
+              <div key={a.n} className="group overflow-hidden rounded-lg border border-border bg-background transition hover:border-primary">
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  {a.foto ? (
+                    <img
+                      src={a.foto}
+                      alt={`${a.nome}, ${a.pos.toLowerCase()}`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="flex h-full w-full flex-col items-center justify-center gap-3"
+                      style={{ background: "var(--gradient-court)" }}
+                    >
+                      <span className="font-display text-8xl leading-none text-accent transition group-hover:text-primary">
+                        {a.n}
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        Foto a confirmar
+                      </span>
+                    </div>
+                  )}
+                  {a.foto && (
+                    <span className="absolute left-3 top-3 rounded-md bg-background/85 px-2 py-1 font-display text-2xl leading-none text-primary backdrop-blur">
+                      {a.n}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="font-semibold leading-tight">{a.nome}</p>
+                  <p className="text-sm text-muted-foreground">{a.pos}</p>
+                </div>
               </div>
             ))}
           </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Fotos do elenco a confirmar.
+          </p>
         </div>
       </section>
 
