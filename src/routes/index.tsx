@@ -133,7 +133,7 @@ function Index() {
         </nav>
       </header>
 
-      <section id="inicio" className="relative flex min-h-[640px] items-center overflow-hidden md:min-h-[760px]" style={{ background: "var(--gradient-court)" }}>
+      <section id="inicio" className="relative flex min-h-[640px] items-start overflow-hidden md:min-h-[760px]" style={{ background: "var(--gradient-court)" }}>
         {/* Foto do elenco como fundo, deslocada para a direita e mais transparente */}
         <img
           src={fotoElenco.url}
@@ -162,7 +162,7 @@ function Index() {
           }}
         />
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pt-12 pb-24 md:pt-14 md:pb-32">
           <img
             src={escudo.url}
             alt="Escudo da Associação Atlética Parnaíba Vôlei"
