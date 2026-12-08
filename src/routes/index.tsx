@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,16 @@ const resultados = [
   { adv: "Atlético Praia", placar: "3 × 1", v: true },
   { adv: "Real Vôlei", placar: "3 × 0", v: true },
   { adv: "Estrela Azul", placar: "2 × 3", v: false },
+];
+const elencoFem = [
+  { n: 2, nome: "Ana Souza", pos: "Levantadora" },
+  { n: 5, nome: "Juliana Ferreira", pos: "Ponteira" },
+  { n: 8, nome: "Camila Rocha", pos: "Oposta" },
+  { n: 10, nome: "Beatriz Lima", pos: "Central" },
+  { n: 11, nome: "Larissa Mendes", pos: "Central" },
+  { n: 15, nome: "Fernanda Alves", pos: "Ponteira" },
+  { n: 4, nome: "Gabriela Nunes", pos: "Líbero" },
+  { n: 17, nome: "Mariana Costa", pos: "Oposta" },
 ];
 const elenco = [
   { n: 1, nome: "Bruno Costa", pos: "Levantador" },
@@ -50,6 +61,8 @@ function Titulo({ k, t }: { k: string; t: string }) {
 }
 
 function Index() {
+  const [time, setTime] = useState<"fem" | "masc">("fem");
+  const lista = time === "fem" ? elencoFem : elenco;
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
@@ -129,8 +142,21 @@ function Index() {
       <section id="elenco" className="bg-card py-24">
         <div className="mx-auto max-w-6xl px-6">
           <Titulo k="Nosso time" t="Elenco" />
+          <div className="mb-8 flex gap-2" role="tablist">
+            {([["fem", "Feminino"], ["masc", "Masculino"]] as const).map(([v, l]) => (
+              <button
+                key={v}
+                role="tab"
+                aria-selected={time === v}
+                onClick={() => setTime(v)}
+                className={`rounded-md px-5 py-2 font-semibold transition ${time === v ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary"}`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {elenco.map((a) => (
+            {lista.map((a) => (
               <div key={a.n} className="group rounded-lg border border-border bg-background p-6 transition hover:border-primary">
                 <p className="font-display text-6xl text-accent transition group-hover:text-primary">{a.n}</p>
                 <p className="mt-2 font-semibold">{a.nome}</p>
