@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import fotoElenco from "@/assets/foto-elenco-completo.jpg.asset.json";
 import fotoPresidente from "@/assets/raynna-viriato.jpeg.asset.json";
+import escudo from "@/assets/escudo-do-time.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,8 +92,15 @@ function Index() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#inicio" className="font-display text-2xl tracking-wider">
-            AA PARNAÍBA <span className="text-primary">VÔLEI</span>
+          <a href="#inicio" className="flex items-center gap-3">
+            <img
+              src={escudo.url}
+              alt="Escudo da Associação Atlética Parnaíba Vôlei"
+              className="h-10 w-10 shrink-0"
+            />
+            <span className="font-display text-2xl tracking-wider">
+              AA PARNAÍBA <span className="text-primary">VÔLEI</span>
+            </span>
           </a>
           <div className="hidden gap-6 text-sm font-semibold md:flex">
             <a href="#jogos" className="hover:text-primary">Jogos</a>
@@ -105,6 +113,11 @@ function Index() {
 
       <section id="inicio" className="relative overflow-hidden" style={{ background: "var(--gradient-court)" }}>
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <img
+            src={escudo.url}
+            alt="Escudo da Associação Atlética Parnaíba Vôlei"
+            className="mb-6 h-24 w-24 drop-shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
+          />
           <p className="mb-4 inline-block rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary">
             Temporada 2026
           </p>
