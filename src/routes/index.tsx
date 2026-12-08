@@ -3,10 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tubarões Vôlei Clube — Site oficial" },
-      { name: "description", content: "Elenco, próximos jogos, resultados e conquistas do Tubarões Vôlei Clube." },
-      { property: "og:title", content: "Tubarões Vôlei Clube — Site oficial" },
-      { property: "og:description", content: "Elenco, próximos jogos, resultados e conquistas do Tubarões Vôlei Clube." },
+      { title: "Associação Atlética Parnaíba Vôlei — Site oficial" },
+      { name: "description", content: "Elenco, próximos jogos, resultados e conquistas do Associação Atlética Parnaíba Vôlei." },
+      { property: "og:title", content: "Associação Atlética Parnaíba Vôlei — Site oficial" },
+      { property: "og:description", content: "Elenco, próximos jogos, resultados e conquistas do Associação Atlética Parnaíba Vôlei." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -55,7 +55,7 @@ function Index() {
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#inicio" className="font-display text-2xl tracking-wider">
-            TUBARÕES <span className="text-primary">VC</span>
+            AA PARNAÍBA <span className="text-primary">VÔLEI</span>
           </a>
           <div className="hidden gap-6 text-sm font-semibold md:flex">
             <a href="#jogos" className="hover:text-primary">Jogos</a>
@@ -72,7 +72,7 @@ function Index() {
             Temporada 2026/27
           </p>
           <h1 className="font-display text-7xl leading-none tracking-wide md:text-[10rem]">
-            Tubarões<br /><span className="text-primary">Vôlei Clube</span>
+            Parnaíba<br /><span className="text-primary">Vôlei</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Garra na rede, união na quadra. Acompanhe o time, os jogos e venha torcer com a gente.
@@ -87,7 +87,7 @@ function Index() {
           </div>
         </div>
         <div className="pointer-events-none absolute -right-10 bottom-0 font-display text-[18rem] leading-none text-foreground/5 select-none">
-          VC
+          AAP
         </div>
       </section>
 
@@ -102,7 +102,7 @@ function Index() {
                   <p className="text-xs text-muted-foreground">{j.hora}</p>
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">Tubarões × {j.adv}</p>
+                  <p className="truncate font-semibold">Parnaíba × {j.adv}</p>
                   <p className="text-sm text-muted-foreground">
                     {j.local} · {j.casa ? "Em casa" : "Fora"}
                   </p>
@@ -145,7 +145,7 @@ function Index() {
         <div>
           <Titulo k="Desde 2015" t="Nossa história" />
           <p className="text-muted-foreground">
-            Nascido de um grupo de amigos na quadra do bairro, o Tubarões cresceu e virou referência no vôlei da região.
+            Nascida de um grupo de amigos na quadra do bairro, a AA Parnaíba cresceu e virou referência no vôlei da região.
             Hoje, além do time adulto, mantemos categorias de base para formar novos atletas.
           </p>
         </div>
@@ -170,7 +170,7 @@ function Index() {
       </section>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © 2026 Tubarões Vôlei Clube
+        © 2026 Associação Atlética Parnaíba Vôlei
       </footer>
     </div>
   );
