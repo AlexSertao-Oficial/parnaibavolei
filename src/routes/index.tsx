@@ -38,7 +38,9 @@ const campanhas = [
     ],
   },
 ];
-const elencoFem = [
+type Atleta = { n: number; nome: string; pos: string; foto?: string };
+
+const elencoFem: Atleta[] = [
   { n: 2, nome: "Ana Souza", pos: "Levantadora" },
   { n: 5, nome: "Juliana Ferreira", pos: "Ponteira" },
   { n: 8, nome: "Camila Rocha", pos: "Oposta" },
@@ -48,7 +50,7 @@ const elencoFem = [
   { n: 4, nome: "Gabriela Nunes", pos: "Líbero" },
   { n: 17, nome: "Mariana Costa", pos: "Oposta" },
 ];
-const elenco = [
+const elenco: Atleta[] = [
   { n: 1, nome: "Bruno Costa", pos: "Levantador" },
   { n: 7, nome: "Rafael Lima", pos: "Ponteiro" },
   { n: 9, nome: "Diego Alves", pos: "Oposto" },
@@ -75,6 +77,26 @@ const historia = [
     d: "I Parnaíba Open de Vôlei de Praia, na Arena 1505 Beach. Campeãs: Dandara Diniz e Karyn Victoria (MA).",
   },
 ];
+
+function FotoAtleta({ src, nome }: { src: string | undefined; nome: string }) {
+  return (
+    <div className="relative aspect-[3/4] w-full overflow-hidden bg-secondary">
+      {src ? (
+        <img src={src} alt={`${nome}, atleta da Associação Atlética Parnaíba Vôlei`} className="h-full w-full object-cover" />
+      ) : (
+        <svg
+          viewBox="0 0 100 134"
+          aria-hidden
+          className="h-full w-full text-muted-foreground/30 transition group-hover:text-muted-foreground/50"
+          fill="currentColor"
+        >
+          <circle cx="50" cy="40" r="17" />
+          <path d="M18 134c0-21 14-36 32-36s32 15 32 36z" />
+        </svg>
+      )}
+    </div>
+  );
+}
 
 function Titulo({ k, t }: { k: string; t: string }) {
   return (
@@ -191,13 +213,21 @@ function Index() {
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {lista.map((a) => (
-              <div key={a.n} className="group rounded-lg border border-border bg-background p-6 transition hover:border-primary">
-                <p className="font-display text-6xl text-accent transition group-hover:text-primary">{a.n}</p>
-                <p className="mt-2 font-semibold">{a.nome}</p>
-                <p className="text-sm text-muted-foreground">{a.pos}</p>
+              <div key={a.n} className="group overflow-hidden rounded-lg border border-border bg-background transition hover:border-primary">
+                <FotoAtleta src={a.foto} nome={a.nome} />
+                <div className="flex items-end justify-between gap-3 p-4">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold leading-tight">{a.nome}</p>
+                    <p className="text-sm text-muted-foreground">{a.pos}</p>
+                  </div>
+                  <p className="font-display text-2xl leading-none text-accent transition group-hover:text-primary">{a.n}</p>
+                </div>
               </div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted-foreground">
+            Fotos das atletas a divulgar em breve.
+          </p>
         </div>
       </section>
 
