@@ -1,23 +1,177 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Tubarões Vôlei Clube — Site oficial" },
+      { name: "description", content: "Elenco, próximos jogos, resultados e conquistas do Tubarões Vôlei Clube." },
+      { property: "og:title", content: "Tubarões Vôlei Clube — Site oficial" },
+      { property: "og:description", content: "Elenco, próximos jogos, resultados e conquistas do Tubarões Vôlei Clube." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const jogos = [
+  { data: "13 DEZ", hora: "19h00", adv: "Águias da Serra", local: "Ginásio Municipal", casa: true },
+  { data: "20 DEZ", hora: "16h30", adv: "Furacão VC", local: "Arena Furacão", casa: false },
+  { data: "10 JAN", hora: "20h00", adv: "Leões do Vale", local: "Ginásio Municipal", casa: true },
+];
+const resultados = [
+  { adv: "Atlético Praia", placar: "3 × 1", v: true },
+  { adv: "Real Vôlei", placar: "3 × 0", v: true },
+  { adv: "Estrela Azul", placar: "2 × 3", v: false },
+];
+const elenco = [
+  { n: 1, nome: "Bruno Costa", pos: "Levantador" },
+  { n: 7, nome: "Rafael Lima", pos: "Ponteiro" },
+  { n: 9, nome: "Diego Alves", pos: "Oposto" },
+  { n: 12, nome: "Lucas Rocha", pos: "Central" },
+  { n: 14, nome: "Mateus Silva", pos: "Central" },
+  { n: 18, nome: "Pedro Nunes", pos: "Ponteiro" },
+  { n: 3, nome: "Thiago Melo", pos: "Líbero" },
+  { n: 21, nome: "Caio Ramos", pos: "Oposto" },
+];
+const titulos = [
+  { ano: "2025", t: "Campeão Estadual" },
+  { ano: "2024", t: "Vice Copa Regional" },
+  { ano: "2023", t: "Campeão Liga da Cidade" },
+];
+
+function Titulo({ k, t }: { k: string; t: string }) {
+  return (
+    <div className="mb-8">
+      <p className="text-sm font-semibold uppercase tracking-widest text-primary">{k}</p>
+      <h2 className="font-display text-5xl tracking-wide md:text-6xl">{t}</h2>
+    </div>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <a href="#inicio" className="font-display text-2xl tracking-wider">
+            TUBARÕES <span className="text-primary">VC</span>
+          </a>
+          <div className="hidden gap-6 text-sm font-semibold md:flex">
+            <a href="#jogos" className="hover:text-primary">Jogos</a>
+            <a href="#elenco" className="hover:text-primary">Elenco</a>
+            <a href="#historia" className="hover:text-primary">História</a>
+            <a href="#contato" className="hover:text-primary">Contato</a>
+          </div>
+        </nav>
+      </header>
+
+      <section id="inicio" className="relative overflow-hidden" style={{ background: "var(--gradient-court)" }}>
+        <div className="mx-auto max-w-6xl px-6 py-28 md:py-40">
+          <p className="mb-4 inline-block rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary">
+            Temporada 2026/27
+          </p>
+          <h1 className="font-display text-7xl leading-none tracking-wide md:text-[10rem]">
+            Tubarões<br /><span className="text-primary">Vôlei Clube</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            Garra na rede, união na quadra. Acompanhe o time, os jogos e venha torcer com a gente.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href="#jogos" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">
+              Próximos jogos
+            </a>
+            <a href="#elenco" className="rounded-md border border-border px-6 py-3 font-semibold transition hover:border-primary">
+              Conheça o elenco
+            </a>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute -right-10 bottom-0 font-display text-[18rem] leading-none text-foreground/5 select-none">
+          VC
+        </div>
+      </section>
+
+      <section id="jogos" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <Titulo k="Calendário" t="Próximos jogos" />
+          <div className="space-y-4">
+            {jogos.map((j) => (
+              <div key={j.data} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 rounded-lg border border-border bg-card p-5">
+                <div className="text-center">
+                  <p className="font-display text-3xl text-primary">{j.data}</p>
+                  <p className="text-xs text-muted-foreground">{j.hora}</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">Tubarões × {j.adv}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {j.local} · {j.casa ? "Em casa" : "Fora"}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <Titulo k="Últimos" t="Resultados" />
+          <div className="space-y-3">
+            {resultados.map((r) => (
+              <div key={r.adv} className="flex items-center justify-between rounded-lg bg-secondary p-4">
+                <span className="min-w-0 truncate text-sm">vs {r.adv}</span>
+                <span className={`shrink-0 font-display text-2xl ${r.v ? "text-primary" : "text-muted-foreground"}`}>
+                  {r.placar}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="elenco" className="bg-card py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Titulo k="Nosso time" t="Elenco" />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {elenco.map((a) => (
+              <div key={a.n} className="group rounded-lg border border-border bg-background p-6 transition hover:border-primary">
+                <p className="font-display text-6xl text-accent transition group-hover:text-primary">{a.n}</p>
+                <p className="mt-2 font-semibold">{a.nome}</p>
+                <p className="text-sm text-muted-foreground">{a.pos}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="historia" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
+        <div>
+          <Titulo k="Desde 2015" t="Nossa história" />
+          <p className="text-muted-foreground">
+            Nascido de um grupo de amigos na quadra do bairro, o Tubarões cresceu e virou referência no vôlei da região.
+            Hoje, além do time adulto, mantemos categorias de base para formar novos atletas.
+          </p>
+        </div>
+        <div className="space-y-4">
+          {titulos.map((t) => (
+            <div key={t.ano} className="flex items-center gap-6 border-b border-border pb-4">
+              <span className="font-display text-4xl text-primary">{t.ano}</span>
+              <span className="text-lg font-semibold">{t.t}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contato" className="border-t border-border py-24 text-center">
+        <div className="mx-auto max-w-2xl px-6">
+          <h2 className="font-display text-5xl tracking-wide md:text-6xl">Vem pro <span className="text-primary">time</span></h2>
+          <p className="mt-4 text-muted-foreground">
+            Quer jogar, torcer ou patrocinar? Fale com a gente.
+          </p>
+          <p className="mt-8 font-semibold">contato@seutime.com.br · (00) 00000-0000</p>
+        </div>
+      </section>
+
+      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
+        © 2026 Tubarões Vôlei Clube
+      </footer>
     </div>
   );
 }
