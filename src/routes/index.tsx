@@ -133,8 +133,36 @@ function Index() {
         </nav>
       </header>
 
-      <section id="inicio" className="relative overflow-hidden" style={{ background: "var(--gradient-court)" }}>
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <section id="inicio" className="relative flex min-h-[640px] items-center overflow-hidden md:min-h-[760px]" style={{ background: "var(--gradient-court)" }}>
+        {/* Foto do elenco como fundo, deslocada para a direita e mais transparente */}
+        <img
+          src={fotoElenco.url}
+          alt="Elenco completo da Associação Atlética Parnaíba Vôlei posando na quadra, em frente à rede"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[80%_50%] opacity-20 md:w-[72%] md:opacity-45"
+          style={{
+            maskImage: "radial-gradient(ellipse 75% 80% at 78% 48%, black 38%, transparent 82%)",
+            WebkitMaskImage: "radial-gradient(ellipse 75% 80% at 78% 48%, black 38%, transparent 82%)",
+          }}
+        />
+        {/* Véu escuro atrás do texto para manter a leitura */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 78%, transparent) 38%, transparent 72%)",
+          }}
+        />
+
+        {/* Véu extra no celular, onde o texto fica sobre a foto */}
+        <div
+          className="pointer-events-none absolute inset-0 md:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, color-mix(in oklab, var(--background) 90%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 55%, transparent 100%)",
+          }}
+        />
+
+        <div className="relative mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
           <img
             src={escudo.url}
             alt="Escudo da Associação Atlética Parnaíba Vôlei"
@@ -157,17 +185,11 @@ function Index() {
               Conheça o elenco
             </a>
           </div>
-          <figure className="mt-14 overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-            <img
-              src={fotoElenco.url}
-              alt="Elenco completo da Associação Atlética Parnaíba Vôlei posando na quadra, em frente à rede"
-              className="block h-auto w-full object-cover"
-            />
-            <figcaption className="border-t border-border px-5 py-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Elenco completo · AA Parnaíba Vôlei
-            </figcaption>
-          </figure>
         </div>
+
+        <p className="pointer-events-none absolute bottom-5 right-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          Elenco completo · AA Parnaíba Vôlei
+        </p>
       </section>
 
       <section id="jogos" className="mx-auto max-w-6xl px-6 py-24">
