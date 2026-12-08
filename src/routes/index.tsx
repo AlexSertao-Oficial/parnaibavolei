@@ -6,9 +6,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Associação Atlética Parnaíba Vôlei — Site oficial" },
-      { name: "description", content: "Elenco, próximos jogos, resultados e conquistas do Associação Atlética Parnaíba Vôlei." },
+      { name: "description", content: "Campanhas na Superliga C, elenco, história e direção da Associação Atlética Parnaíba Vôlei." },
       { property: "og:title", content: "Associação Atlética Parnaíba Vôlei — Site oficial" },
-      { property: "og:description", content: "Elenco, próximos jogos, resultados e conquistas do Associação Atlética Parnaíba Vôlei." },
+      { property: "og:description", content: "Campanhas na Superliga C, elenco, história e direção da Associação Atlética Parnaíba Vôlei." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -16,15 +16,25 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const jogos = [
-  { data: "13 DEZ", hora: "19h00", adv: "Águias da Serra", local: "Ginásio Municipal", casa: true },
-  { data: "20 DEZ", hora: "16h30", adv: "Furacão VC", local: "Arena Furacão", casa: false },
-  { data: "10 JAN", hora: "20h00", adv: "Leões do Vale", local: "Ginásio Municipal", casa: true },
-];
-const resultados = [
-  { adv: "Atlético Praia", placar: "3 × 1", v: true },
-  { adv: "Real Vôlei", placar: "3 × 0", v: true },
-  { adv: "Estrela Azul", placar: "2 × 3", v: false },
+const campanhas = [
+  {
+    ano: "2025",
+    t: "Superliga C — estreia nacional",
+    linhas: [
+      "Estreante na Superliga C Feminina, no Grupo Nordeste 2",
+      "5º lugar, com uma vitória e quatro derrotas",
+      "Vitória sobre o IAPE por 3 sets a 2",
+    ],
+  },
+  {
+    ano: "2026",
+    t: "Superliga C — etapa Nordeste",
+    linhas: [
+      "Fortaleza, de 5 a 9 de agosto",
+      "1ª rodada: virada por 3 sets a 1 sobre o Sampaio Corrêa/NVI",
+      "Jogo disputado no BNB Clube",
+    ],
+  },
 ];
 const elencoFem = [
   { n: 2, nome: "Ana Souza", pos: "Levantadora" },
@@ -46,10 +56,22 @@ const elenco = [
   { n: 3, nome: "Thiago Melo", pos: "Líbero" },
   { n: 21, nome: "Caio Ramos", pos: "Oposto" },
 ];
-const titulos = [
-  { ano: "2025", t: "Campeão Estadual" },
-  { ano: "2024", t: "Vice Copa Regional" },
-  { ano: "2023", t: "Campeão Liga da Cidade" },
+const historia = [
+  {
+    ano: "2025",
+    t: "A estreia nacional, em 2025.",
+    d: "Primeira participação do clube na Superliga C Feminina, no Grupo Nordeste 2.",
+  },
+  {
+    ano: "2026",
+    t: "Estreia com vitória em 2026.",
+    d: "Etapa Nordeste da Superliga C, em Fortaleza: virada por 3 sets a 1 sobre o Sampaio Corrêa/NVI, no BNB Clube.",
+  },
+  {
+    ano: "Nov 2026",
+    t: "Primeiro torneio de praia organizado pelo clube.",
+    d: "I Parnaíba Open de Vôlei de Praia, na Arena 1505 Beach. Campeãs: Dandara Diniz e Karyn Victoria (MA).",
+  },
 ];
 
 function Titulo({ k, t }: { k: string; t: string }) {
@@ -83,7 +105,7 @@ function Index() {
       <section id="inicio" className="relative overflow-hidden" style={{ background: "var(--gradient-court)" }}>
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <p className="mb-4 inline-block rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary">
-            Temporada 2026/27
+            Temporada 2026
           </p>
           <h1 className="font-display text-7xl leading-none tracking-wide md:text-[9rem]">
             Parnaíba<br /><span className="text-primary">Vôlei</span>
@@ -106,45 +128,35 @@ function Index() {
               className="block h-auto w-full object-cover"
             />
             <figcaption className="border-t border-border px-5 py-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Elenco completo · Temporada 2026/27
+              Elenco completo · AA Parnaíba Vôlei
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="jogos" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[2fr_1fr]">
-        <div>
-          <Titulo k="Calendário" t="Próximos jogos" />
-          <div className="space-y-4">
-            {jogos.map((j) => (
-              <div key={j.data} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 rounded-lg border border-border bg-card p-5">
-                <div className="text-center">
-                  <p className="font-display text-3xl text-primary">{j.data}</p>
-                  <p className="text-xs text-muted-foreground">{j.hora}</p>
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-semibold">Parnaíba × {j.adv}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {j.local} · {j.casa ? "Em casa" : "Fora"}
-                  </p>
-                </div>
+      <section id="jogos" className="mx-auto max-w-6xl px-6 py-24">
+        <Titulo k="Campanhas" t="Jogos e resultados" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {campanhas.map((c) => (
+            <div key={c.ano} className="rounded-lg border border-border bg-card p-6">
+              <div className="flex items-baseline gap-4">
+                <p className="font-display text-4xl text-primary">{c.ano}</p>
+                <p className="font-semibold">{c.t}</p>
               </div>
-            ))}
-          </div>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                {c.linhas.map((l) => (
+                  <li key={l} className="flex gap-2">
+                    <span className="text-primary">·</span>
+                    <span>{l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div>
-          <Titulo k="Últimos" t="Resultados" />
-          <div className="space-y-3">
-            {resultados.map((r) => (
-              <div key={r.adv} className="flex items-center justify-between rounded-lg bg-secondary p-4">
-                <span className="min-w-0 truncate text-sm">vs {r.adv}</span>
-                <span className={`shrink-0 font-display text-2xl ${r.v ? "text-primary" : "text-muted-foreground"}`}>
-                  {r.placar}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <p className="mt-8 text-sm text-muted-foreground">
+          Agenda da próxima etapa a confirmar.
+        </p>
       </section>
 
       <section id="elenco" className="bg-card py-24">
@@ -177,17 +189,24 @@ function Index() {
 
       <section id="historia" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
         <div>
-          <Titulo k="Desde 2015" t="Nossa história" />
+          <Titulo k="Trajetória" t="Nossa história" />
           <p className="text-muted-foreground">
-            Nascida de um grupo de amigos na quadra do bairro, a AA Parnaíba cresceu e virou referência no vôlei da região.
-            Hoje, além do time adulto, mantemos categorias de base para formar novos atletas.
+            Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025 veio a primeira
+            Superliga C e, em 2026, a etapa Nordeste em Fortaleza e o primeiro torneio de vôlei de praia organizado pelo clube.
           </p>
+          <div className="mt-8 rounded-lg border border-border bg-card p-6">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Direção</p>
+            <p className="mt-2 font-display text-3xl tracking-wide">Raynna Viriato</p>
+            <p className="text-sm text-muted-foreground">Presidente do clube</p>
+            <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground/70">Retrato em breve</p>
+          </div>
         </div>
-        <div className="space-y-4">
-          {titulos.map((t) => (
-            <div key={t.ano} className="flex items-center gap-6 border-b border-border pb-4">
-              <span className="font-display text-4xl text-primary">{t.ano}</span>
-              <span className="text-lg font-semibold">{t.t}</span>
+        <div className="space-y-5">
+          {historia.map((h) => (
+            <div key={h.ano} className="border-b border-border pb-5">
+              <p className="font-display text-3xl text-primary">{h.ano}</p>
+              <p className="mt-1 text-lg font-semibold">{h.t}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{h.d}</p>
             </div>
           ))}
         </div>
