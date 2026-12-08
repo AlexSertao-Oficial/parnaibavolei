@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import fotoElenco from "@/assets/foto-elenco-completo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +66,7 @@ function Index() {
   const lista = time === "fem" ? elencoFem : elenco;
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#inicio" className="font-display text-2xl tracking-wider">
             AA PARNAÍBA <span className="text-primary">VÔLEI</span>
@@ -80,11 +81,11 @@ function Index() {
       </header>
 
       <section id="inicio" className="relative overflow-hidden" style={{ background: "var(--gradient-court)" }}>
-        <div className="mx-auto max-w-6xl px-6 py-28 md:py-40">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <p className="mb-4 inline-block rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary">
             Temporada 2026/27
           </p>
-          <h1 className="font-display text-7xl leading-none tracking-wide md:text-[10rem]">
+          <h1 className="font-display text-7xl leading-none tracking-wide md:text-[9rem]">
             Parnaíba<br /><span className="text-primary">Vôlei</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
@@ -98,9 +99,16 @@ function Index() {
               Conheça o elenco
             </a>
           </div>
-        </div>
-        <div className="pointer-events-none absolute -right-10 bottom-0 font-display text-[18rem] leading-none text-foreground/5 select-none">
-          AAP
+          <figure className="mt-14 overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+            <img
+              src={fotoElenco.url}
+              alt="Elenco completo da Associação Atlética Parnaíba Vôlei posando na quadra, em frente à rede"
+              className="block h-auto w-full object-cover"
+            />
+            <figcaption className="border-t border-border px-5 py-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+              Elenco completo · Temporada 2026/27
+            </figcaption>
+          </figure>
         </div>
       </section>
 
