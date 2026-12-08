@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import fotoElenco from "@/assets/foto-elenco-completo.jpg.asset.json";
+import fotoPresidente from "@/assets/raynna-viriato.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -194,11 +195,18 @@ function Index() {
             Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025 veio a primeira
             Superliga C e, em 2026, a etapa Nordeste em Fortaleza e o primeiro torneio de vôlei de praia organizado pelo clube.
           </p>
-          <div className="mt-8 rounded-lg border border-border bg-card p-6">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Direção</p>
-            <p className="mt-2 font-display text-3xl tracking-wide">Raynna Viriato</p>
-            <p className="text-sm text-muted-foreground">Presidente do clube</p>
-            <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground/70">Retrato em breve</p>
+          <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">
+            <img
+              src={fotoPresidente.url}
+              alt="Raynna Viriato, presidente da Associação Atlética Parnaíba Vôlei, com a camiseta do clube"
+              className="h-80 w-full object-cover"
+              style={{ objectPosition: "50% 45%" }}
+            />
+            <div className="p-6">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Direção</p>
+              <p className="mt-2 font-display text-3xl tracking-wide">Raynna Viriato</p>
+              <p className="text-sm text-muted-foreground">Presidente do clube</p>
+            </div>
           </div>
         </div>
         <div className="space-y-5">
