@@ -164,7 +164,7 @@ function Index() {
         <img
           src={fotoElenco.url}
           alt="Elenco completo da Associação Atlética Parnaíba Vôlei posando na quadra, em frente à rede"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-contain object-right opacity-20 md:w-[68%] md:opacity-45"
+          className="hero-team-photo pointer-events-none absolute inset-y-0 right-0 h-full w-full object-contain object-right opacity-20 md:w-[68%] md:opacity-45"
           style={{
             maskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 100%)",
             WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 100%)",
@@ -172,7 +172,7 @@ function Index() {
         />
         {/* Véu escuro atrás do texto para manter a leitura */}
         <div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden md:block"
           style={{
             background:
               "linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 78%, transparent) 24%, transparent 48%)",
@@ -181,14 +181,14 @@ function Index() {
 
         {/* Véu extra no celular, onde o texto fica sobre a foto */}
         <div
-          className="pointer-events-none absolute inset-0 md:hidden"
+          className="pointer-events-none absolute inset-0 hidden"
           style={{
             background:
               "linear-gradient(180deg, color-mix(in oklab, var(--background) 90%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 55%, transparent 100%)",
           }}
         />
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 pt-12 pb-24 md:pt-14 md:pb-32">
+        <div className="hero-copy relative mx-auto w-full max-w-6xl px-6 pt-12 pb-24 md:pt-14 md:pb-32">
           <img
             src={escudo.url}
             alt="Escudo da Associação Atlética Parnaíba Vôlei"

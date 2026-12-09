@@ -158,3 +158,20 @@
     color: var(--color-foreground);
   }
 }
+
+/* On phones, keep the full team visible below the copy without a dark veil. */
+@media (width < 48rem) {
+  .hero-team-photo {
+    top: auto;
+    bottom: 3rem;
+    height: 15rem;
+    object-position: center;
+    opacity: 0.9;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+
+  .hero-copy {
+    padding-bottom: 19rem;
+  }
+}
