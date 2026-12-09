@@ -60,6 +60,22 @@ const elenco: Atleta[] = [
   { n: 3, nome: "Thiago Melo", pos: "Líbero" },
   { n: 21, nome: "Caio Ramos", pos: "Oposto" },
 ];
+const elencoSub18: Atleta[] = [
+  { n: 1, nome: "Enzo Barros", pos: "Levantador" },
+  { n: 4, nome: "Davi Ferreira", pos: "Líbero" },
+  { n: 6, nome: "João Pedro Nunes", pos: "Ponteiro" },
+  { n: 9, nome: "Miguel Rocha", pos: "Oposto" },
+  { n: 11, nome: "Pedro Henrique Lima", pos: "Central" },
+  { n: 13, nome: "Lucas Almeida", pos: "Central" },
+  { n: 16, nome: "Arthur Mendes", pos: "Ponteiro" },
+  { n: 20, nome: "Gustavo Ramos", pos: "Oposto" },
+];
+type Time = "fem" | "masc" | "sub18";
+const opcoesElenco: { v: Time; l: string }[] = [
+  { v: "fem", l: "Feminino" },
+  { v: "masc", l: "Masculino" },
+  { v: "sub18", l: "Sub-18 masculino" },
+];
 const historia = [
   {
     ano: "2025",
@@ -98,6 +114,19 @@ function FotoAtleta({ src, nome }: { src: string | undefined; nome: string }) {
   );
 }
 
+function BotaoElenco({ o, time, setTime }: { o: { v: Time; l: string }; time: Time; setTime: (v: Time) => void }) {
+  return (
+    <button
+      role="tab"
+      aria-selected={time === o.v}
+      onClick={() => setTime(o.v)}
+      className={`rounded-md px-5 py-2 font-semibold transition ${time === o.v ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary"}`}
+    >
+      {o.l}
+    </button>
+  );
+}
+
 function Titulo({ k, t }: { k: string; t: string }) {
   return (
     <div className="mb-8">
@@ -127,8 +156,8 @@ function Bloco({ t, d }: { t: string; d: string }) {
 }
 
 function Index() {
-  const [time, setTime] = useState<"fem" | "masc">("fem");
-  const lista = time === "fem" ? elencoFem : elenco;
+  const [time, setTime] = useState<Time>("fem");
+  const lista = time === "fem" ? elencoFem : time === "masc" ? elenco : elencoSub18;
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
@@ -246,18 +275,17 @@ function Index() {
       <section id="elenco" className="bg-card py-24">
         <div className="mx-auto max-w-6xl px-6">
           <Titulo k="Nosso time" t="Elenco" />
-          <div className="mb-8 flex gap-2" role="tablist">
-            {([["fem", "Feminino"], ["masc", "Masculino"]] as const).map(([v, l]) => (
-              <button
-                key={v}
-                role="tab"
-                aria-selected={time === v}
-                onClick={() => setTime(v)}
-                className={`rounded-md px-5 py-2 font-semibold transition ${time === v ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary"}`}
-              >
-                {l}
-              </button>
-            ))}
+          <div className="mb-8 flex flex-col gap-2" role="tablist">
+            <div className="flex flex-wrap gap-2">
+              {opcoesElenco.slice(0, 2).map((o) => (
+                <BotaoElenco key={o.v} o={o} time={time} setTime={setTime} />
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {opcoesElenco.slice(2).map((o) => (
+                <BotaoElenco key={o.v} o={o} time={time} setTime={setTime} />
+              ))}
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {lista.map((a) => (
