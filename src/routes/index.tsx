@@ -3,6 +3,7 @@ import { useState } from "react";
 import fotoElenco from "@/assets/foto-elenco-completo.jpg.asset.json";
 import fotoPresidente from "@/assets/raynna-viriato.jpeg.asset.json";
 import escudo from "@/assets/escudo-do-time.png.asset.json";
+import portfolio from "@/assets/portfolio-aapv.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,6 +38,29 @@ const campanhas = [
       "Jogo disputado no BNB Clube",
     ],
   },
+];
+const conquistas: { ano: string; t: string; destaque?: boolean }[] = [
+  { ano: "2025", t: "Campeão do Campeonato Piauiense de Vôlei de Quadra Adulto", destaque: true },
+  { ano: "2025", t: "Campeão do Torneio Villa Viçosa — Viçosa (CE)", destaque: true },
+  { ano: "2025", t: "Vice-campeonato da Copa Aberta — Federação Piauiense de Vôlei" },
+  { ano: "2025", t: "Vice-campeonato da Liga Parnaibana — Parnaíba (PI)" },
+  { ano: "2024", t: "Campeãs do Torneio Fênix IV Edição — Chapadinha (MA)", destaque: true },
+  { ano: "2024", t: "Vice-campeonato da Liga Parnaibana — Parnaíba (PI)" },
+  { ano: "2023", t: "Campeãs da Copa Sambeneditense — São Benedito (CE)", destaque: true },
+  { ano: "2023", t: "Campeãs do 1º Bolão de Vôlei Feminino Adulto de Parnaíba (PI)", destaque: true },
+  { ano: "2023", t: "Campeãs do 1º Bolão de Vôlei Feminino — Camocim (CE)", destaque: true },
+  { ano: "2023", t: "Vice-campeãs do Torneio Fênix — Chapadinha (MA)" },
+  { ano: "2023", t: "Vice-campeãs do Campeonato Alpha Vôlei Feminino Adulto — Luís Correia (PI)" },
+  { ano: "2023", t: "Liga Ibiapana: vice-campeãs em Tianguá e 3º lugar em São Benedito (CE)" },
+  { ano: "2021–22", t: "Copa Sambeneditense — São Benedito (CE), ambos os naipes" },
+  { ano: "2020", t: "Torneio Fênix de Vôlei Feminino — Chapadinha (MA)" },
+];
+const diretoria = [
+  { nome: "Raynna Viriato", cargo: "Presidente", tel: "5586988023604", fmt: "(86) 98802-3604" },
+  { nome: "Fabíola Lima da Silva", cargo: "Vice-presidente", tel: "5586994380114", fmt: "(86) 99438-0114" },
+  { nome: "Jairon Carvalho", cargo: "Diretor Administrativo e Financeiro", tel: "5586998039210", fmt: "(86) 99803-9210" },
+  { nome: "Eduardo Sousa", cargo: "Diretor de Esporte", tel: "5586995696199", fmt: "(86) 99569-6199" },
+  { nome: "Wanderson Oliveira", cargo: "Diretor de Comunicação", tel: "5586994509167", fmt: "(86) 99450-9167" },
 ];
 type Atleta = { n: number; nome: string; pos: string; foto?: string };
 
@@ -138,6 +162,7 @@ function Titulo({ k, t }: { k: string; t: string }) {
 
 const menu = [
   ["jogos", "Jogos"],
+  ["conquistas", "Conquistas"],
   ["elenco", "Elenco"],
   ["historia", "História"],
   ["projetos-sociais", "Projetos Sociais"],
@@ -272,6 +297,18 @@ function Index() {
         </p>
       </section>
 
+      <section id="conquistas" className="mx-auto max-w-6xl px-6 pb-24">
+        <Titulo k="Experiência" t="Conquistas" />
+        <ul className="grid gap-3 md:grid-cols-2">
+          {conquistas.map((c) => (
+            <li key={c.t} className={`flex gap-4 rounded-lg border bg-card p-4 ${c.destaque ? "border-primary" : "border-border"}`}>
+              <span className="w-16 shrink-0 font-display text-2xl text-primary">{c.ano}</span>
+              <span className={c.destaque ? "font-semibold" : "text-muted-foreground"}>{c.t}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="elenco" className="bg-card py-24">
         <div className="mx-auto max-w-6xl px-6">
           <Titulo k="Nosso time" t="Elenco" />
@@ -310,6 +347,10 @@ function Index() {
       <section id="historia" className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
         <div>
           <Titulo k="Trajetória" t="Nossa história" />
+          <p className="mb-4 text-muted-foreground">
+            Somos o time de vôlei de quadra da Associação Atlética Parnaíba Vôlei. Disputamos competições no Piauí, no Ceará e no
+            Maranhão e também organizamos campeonatos de vôlei de praia e de quadra, levando o nome de Parnaíba por onde vamos.
+          </p>
           <p className="text-muted-foreground">
             Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025 veio a primeira
             Superliga C e, em 2026, a etapa Nordeste em Fortaleza e o primeiro torneio de vôlei de praia organizado pelo clube.
@@ -383,6 +424,9 @@ function Index() {
             <a href="#contato" className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">
               Quero apoiar
             </a>
+            <a href={portfolio.url} target="_blank" rel="noopener noreferrer" download="Portfolio_AAPV.pdf" className="ml-0 mt-3 inline-block rounded-md border border-border px-6 py-3 font-semibold transition hover:border-primary sm:ml-3">
+              Baixar portfólio (PDF)
+            </a>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <Bloco t="Apoiadores" d="A divulgar em breve." />
@@ -404,27 +448,23 @@ function Index() {
           >
             aabrvphb@gmail.com
           </a>
+          <a href="https://instagram.com/a.atleticaparnaibavolei" target="_blank" rel="noopener noreferrer" className="mt-4 block font-semibold text-primary hover:underline">
+            Instagram: @a.atleticaparnaibavolei
+          </a>
           <div className="mt-8 grid gap-4 text-left sm:grid-cols-2">
-            <div className="rounded-lg border border-border bg-card p-5">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Jairon Carvalho</p>
-              <p className="text-xs text-muted-foreground">Diretor Administrativo e Financeiro</p>
-              <a href="tel:+5586998039210" className="mt-2 block font-semibold transition hover:text-primary">
-                (86) 99803-9210
-              </a>
-            </div>
-            <div className="rounded-lg border border-border bg-card p-5">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Raynna Viriato</p>
-              <p className="text-xs text-muted-foreground">Presidente</p>
-              <a href="tel:+5586988023604" className="mt-2 block font-semibold transition hover:text-primary">
-                (86) 98802-3604
-              </a>
-            </div>
+            {diretoria.map((d) => (
+              <div key={d.nome} className="rounded-lg border border-border bg-card p-5">
+                <p className="text-sm font-semibold uppercase tracking-widest text-primary">{d.nome}</p>
+                <p className="text-xs text-muted-foreground">{d.cargo}</p>
+                <a href={`tel:+${d.tel}`} className="mt-2 block font-semibold transition hover:text-primary">{d.fmt}</a>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © 2026 Associação Atlética Parnaíba Vôlei
+        © 2026 Associação Atlética Parnaíba Vôlei · CNPJ 45.958.463/0001-07
       </footer>
     </div>
   );
