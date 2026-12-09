@@ -107,6 +107,25 @@ function Titulo({ k, t }: { k: string; t: string }) {
   );
 }
 
+const menu = [
+  ["jogos", "Jogos"],
+  ["elenco", "Elenco"],
+  ["historia", "História"],
+  ["projetos-sociais", "Projetos Sociais"],
+  ["transparencia", "Transparência"],
+  ["parcerias", "Parcerias"],
+  ["contato", "Contato"],
+] as const;
+
+function Bloco({ t, d }: { t: string; d: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-background p-6">
+      <p className="font-semibold">{t}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+    </div>
+  );
+}
+
 function Index() {
   const [time, setTime] = useState<"fem" | "masc">("fem");
   const lista = time === "fem" ? elencoFem : elenco;
@@ -124,12 +143,19 @@ function Index() {
               AA PARNAÍBA <span className="text-primary">VÔLEI</span>
             </span>
           </a>
-          <div className="hidden gap-6 text-sm font-semibold md:flex">
-            <a href="#jogos" className="hover:text-primary">Jogos</a>
-            <a href="#elenco" className="hover:text-primary">Elenco</a>
-            <a href="#historia" className="hover:text-primary">História</a>
-            <a href="#contato" className="hover:text-primary">Contato</a>
+          <div className="hidden gap-5 text-sm font-semibold lg:flex">
+            {menu.map(([id, l]) => (
+              <a key={id} href={`#${id}`} className="hover:text-primary">{l}</a>
+            ))}
           </div>
+          <details className="relative lg:hidden">
+            <summary className="cursor-pointer list-none rounded-md border border-border px-4 py-2 text-sm font-semibold">Menu</summary>
+            <div className="absolute right-0 mt-2 flex w-56 flex-col rounded-lg border border-border bg-background p-2 shadow-lg">
+              {menu.map(([id, l]) => (
+                <a key={id} href={`#${id}`} className="rounded-md px-3 py-2 text-sm font-semibold hover:bg-card hover:text-primary">{l}</a>
+              ))}
+            </div>
+          </details>
         </nav>
       </header>
 
@@ -282,6 +308,59 @@ function Index() {
               <p className="mt-1 text-sm text-muted-foreground">{h.d}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="projetos-sociais" className="bg-card py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Titulo k="Formação" t="Projetos Sociais" />
+          <p className="max-w-3xl text-muted-foreground">
+            Ações de iniciação e formação no vôlei, levando o esporte a crianças e jovens de Parnaíba.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Bloco t="Núcleos de base" d="Núcleos a divulgar em breve." />
+            <Bloco t="Público atendido" d="Informações a divulgar em breve." />
+            <Bloco t="Locais de treino" d="Locais a divulgar em breve." />
+            <Bloco t="Inscrições" d="Período de inscrições a divulgar. Fale com a gente pelo contato." />
+          </div>
+        </div>
+      </section>
+
+      <section id="transparencia" className="mx-auto max-w-6xl px-6 py-24">
+        <Titulo k="Prestação pública" t="Transparência" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {["Projetos e planos de trabalho", "Prestações de contas"].map((t) => (
+            <div key={t} className="rounded-lg border border-border bg-card p-6">
+              <p className="font-display text-3xl tracking-wide text-primary">{t}</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Documentos organizados por projeto e ano, com data de publicação e PDF para baixar.
+              </p>
+              <p className="mt-6 rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">
+                Nenhum documento publicado ainda.
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="parcerias" className="bg-card py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Titulo k="Quem apoia" t="Parcerias" />
+          <div className="rounded-lg border border-primary bg-background p-8">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Em destaque</p>
+            <p className="mt-2 font-display text-4xl tracking-wide">Lei de Incentivo ao Esporte</p>
+            <p className="mt-3 max-w-3xl text-muted-foreground">
+              Empresas podem apoiar os projetos do clube por meio da Lei de Incentivo ao Esporte. Os projetos vinculados serão divulgados aqui.
+            </p>
+            <a href="#contato" className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">
+              Quero apoiar
+            </a>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <Bloco t="Apoiadores" d="A divulgar em breve." />
+            <Bloco t="Patrocinadores" d="A divulgar em breve." />
+            <Bloco t="Instituições parceiras" d="A divulgar em breve." />
+          </div>
         </div>
       </section>
 
