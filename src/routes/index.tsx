@@ -352,8 +352,8 @@ function Index() {
             Maranhão e também organizamos campeonatos de vôlei de praia e de quadra, levando o nome de Parnaíba por onde vamos.
           </p>
           <p className="text-muted-foreground">
-             Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025, veio a primeira
-             participação na Superliga C. Em 2026, o clube disputou a etapa Nordeste, em Fortaleza, e organizou seu primeiro torneio de vôlei de praia.
+            Somos o primeiro time feminino do Piauí a competir na Superliga de vôlei e o primeiro time do estado a ser campeão no feminino e no
+            masculino do Campeonato de vôlei de quadra adulto no mesmo ano.
           </p>
           <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">
             <img
