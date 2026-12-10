@@ -40,11 +40,11 @@ const campanhas = [
   },
 ];
 const conquistas: { ano: string; t: string; destaque?: boolean }[] = [
-  { ano: "2025", t: "Campeão do Campeonato Piauiense de Vôlei de Quadra Adulto", destaque: true },
-  { ano: "2025", t: "Campeão do Torneio Villa Viçosa — Viçosa (CE)", destaque: true },
+  { ano: "2025", t: "Campeãs do Campeonato Piauiense de Vôlei de Quadra Adulto", destaque: true },
+  { ano: "2025", t: "Campeãs do Torneio Villa Viçosa — Viçosa (CE)", destaque: true },
   { ano: "2025", t: "Vice-campeonato da Copa Aberta — Federação Piauiense de Vôlei" },
   { ano: "2025", t: "Vice-campeonato da Liga Parnaibana — Parnaíba (PI)" },
-  { ano: "2024", t: "Campeãs do Torneio Fênix IV Edição — Chapadinha (MA)", destaque: true },
+  { ano: "2024", t: "Campeãs da IV edição do Torneio Fênix — Chapadinha (MA)", destaque: true },
   { ano: "2024", t: "Vice-campeonato da Liga Parnaibana — Parnaíba (PI)" },
   { ano: "2023", t: "Campeãs da Copa Sambeneditense — São Benedito (CE)", destaque: true },
   { ano: "2023", t: "Campeãs do 1º Bolão de Vôlei Feminino Adulto de Parnaíba (PI)", destaque: true },
@@ -348,12 +348,12 @@ function Index() {
         <div>
           <Titulo k="Trajetória" t="Nossa história" />
           <p className="mb-4 text-muted-foreground">
-            Somos o time de vôlei de quadra da Associação Atlética Parnaíba Vôlei. Disputamos competições no Piauí, no Ceará e no
+             Somos a Associação Atlética Parnaíba Vôlei, um time de vôlei de quadra. Disputamos competições no Piauí, no Ceará e no
             Maranhão e também organizamos campeonatos de vôlei de praia e de quadra, levando o nome de Parnaíba por onde vamos.
           </p>
           <p className="text-muted-foreground">
-            Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025 veio a primeira
-            Superliga C e, em 2026, a etapa Nordeste em Fortaleza e o primeiro torneio de vôlei de praia organizado pelo clube.
+             Antes de 2025, o clube treinava em Parnaíba e em Teresina e viajava para Fortaleza. Em 2025, veio a primeira
+             participação na Superliga C. Em 2026, o clube disputou a etapa Nordeste, em Fortaleza, e organizou seu primeiro torneio de vôlei de praia.
           </p>
           <div className="mt-8 overflow-hidden rounded-lg border border-border bg-card">
             <img
@@ -387,10 +387,10 @@ function Index() {
             Ações de iniciação e formação no vôlei, levando o esporte a crianças e jovens de Parnaíba.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Bloco t="Núcleos de base" d="Núcleos a divulgar em breve." />
-            <Bloco t="Público atendido" d="Informações a divulgar em breve." />
-            <Bloco t="Locais de treino" d="Locais a divulgar em breve." />
-            <Bloco t="Inscrições" d="Período de inscrições a divulgar. Fale com a gente pelo contato." />
+             <Bloco t="Núcleos de base" d="Os núcleos serão divulgados em breve." />
+             <Bloco t="Público atendido" d="As informações serão divulgadas em breve." />
+             <Bloco t="Locais de treino" d="Os locais serão divulgados em breve." />
+             <Bloco t="Inscrições" d="O período de inscrições será divulgado em breve. Fale com a gente pelos canais de contato." />
           </div>
         </div>
       </section>
@@ -429,16 +429,16 @@ function Index() {
             </a>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <Bloco t="Apoiadores" d="A divulgar em breve." />
-            <Bloco t="Patrocinadores" d="A divulgar em breve." />
-            <Bloco t="Instituições parceiras" d="A divulgar em breve." />
+             <Bloco t="Apoiadores" d="Os apoiadores serão divulgados em breve." />
+             <Bloco t="Patrocinadores" d="Os patrocinadores serão divulgados em breve." />
+             <Bloco t="Instituições parceiras" d="As instituições parceiras serão divulgadas em breve." />
           </div>
         </div>
       </section>
 
       <section id="contato" className="border-t border-border py-24 text-center">
         <div className="mx-auto max-w-2xl px-6">
-          <h2 className="font-display text-5xl tracking-wide md:text-6xl">Vem pro <span className="text-primary">time</span></h2>
+           <h2 className="font-display text-5xl tracking-wide md:text-6xl">Venha para o <span className="text-primary">time</span></h2>
           <p className="mt-4 text-muted-foreground">
             Quer jogar, torcer ou patrocinar? Fale com a gente.
           </p>
@@ -451,9 +451,9 @@ function Index() {
           <a href="https://instagram.com/a.atleticaparnaibavolei" target="_blank" rel="noopener noreferrer" className="mt-4 block font-semibold text-primary hover:underline">
             Instagram: @a.atleticaparnaibavolei
           </a>
-          <div className="mt-8 grid gap-4 text-left sm:grid-cols-2">
-            {diretoria.map((d) => (
-              <div key={d.nome} className="rounded-lg border border-border bg-card p-5">
+           <div className="mt-8 grid gap-4 text-left sm:grid-cols-4">
+             {diretoria.map((d, index) => (
+               <div key={d.nome} className={`rounded-lg border border-border bg-card p-5 sm:col-span-2 ${index === diretoria.length - 1 && diretoria.length % 2 !== 0 ? "sm:col-start-2" : ""}`}>
                 <p className="text-sm font-semibold uppercase tracking-widest text-primary">{d.nome}</p>
                 <p className="text-xs text-muted-foreground">{d.cargo}</p>
                 <a href={`tel:+${d.tel}`} className="mt-2 block font-semibold transition hover:text-primary">{d.fmt}</a>
