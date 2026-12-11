@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import fotoElenco from "@/assets/foto-elenco-completo.jpg.asset.json";
 import fotoPresidente from "@/assets/raynna-viriato.jpeg.asset.json";
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Campanhas na Superliga C, elenco, história e direção da Associação Atlética Parnaíba Vôlei." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: fotoElenco.url },
+      { name: "twitter:image", content: fotoElenco.url },
     ],
   }),
   component: Index,
@@ -258,9 +261,9 @@ function Index() {
             Garra na rede, união na quadra. Acompanhe o time, os jogos e venha torcer com a gente.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#jogos" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">
-              Próximos jogos
-            </a>
+            <Button asChild size="lg" className="h-auto px-6 py-3 font-semibold">
+              <Link to="/proximos-jogos">Próximos jogos</Link>
+            </Button>
             <a href="#elenco" className="rounded-md border border-border px-6 py-3 font-semibold transition hover:border-primary">
               Conheça o elenco
             </a>
@@ -292,9 +295,9 @@ function Index() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
-          Agenda da próxima etapa a confirmar.
-        </p>
+        <Button asChild variant="outline" className="mt-8">
+          <Link to="/proximos-jogos">Ver próximos jogos</Link>
+        </Button>
       </section>
 
       <section id="conquistas" className="mx-auto max-w-6xl px-6 pb-24">

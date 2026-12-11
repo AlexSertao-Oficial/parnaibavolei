@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game schedule
+- Keep game validation and Fortaleza-time formatting in a shared client-safe schema module so forms and server actions agree.
+- Store fixtures in Lovable Cloud; expose read-only public queries and validate the encrypted shared-key session inside every management action before privileged writes.
+- Keep the game access key server-only; deny edits until configured, rate-limit unlock attempts durably, and invalidate sessions after key rotation or expiration.
