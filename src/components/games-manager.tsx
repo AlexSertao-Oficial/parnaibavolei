@@ -9,7 +9,7 @@ import { gameSchema, squads, gameStatuses, gameDate, localGameDate, type Game } 
 import { getGamesAccess, unlockGames, lockGames, listGames, saveGame, deleteGame } from "@/lib/games.functions";
 
 const selectClass = "h-10 w-full rounded-md border border-input bg-background px-3 text-sm";
-export function GamesManager() {
+export function GamesManager({ standalone = false }: { standalone?: boolean }) {
   const queryClient = useQueryClient();
   const accessFn = useServerFn(getGamesAccess);
   const unlockFn = useServerFn(unlockGames);
@@ -17,7 +17,7 @@ export function GamesManager() {
   const listFn = useServerFn(listGames);
   const saveFn = useServerFn(saveGame);
   const deleteFn = useServerFn(deleteGame);
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(standalone);
   const [key, setKey] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -76,10 +76,10 @@ export function GamesManager() {
   }
   const local = editing ? localGameDate(editing.starts_at) : "";
   return (
-    <section className="mt-16 border-t border-border pt-8" aria-label="Acesso reservado">
+    <section className={standalone ? "" : "mt-16 border-t border-border pt-8"} aria-label="Acesso reservado">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div><p className="font-semibold">Área da organização</p><p className="mt-1 text-sm text-muted-foreground">Acesso reservado aos responsáveis pela agenda.</p></div>
-        <Button variant="outline" onClick={() => { setOpened(!opened); setMessage(""); }}><KeyRound />{opened ? "Fechar área reservada" : "Acesso com chave"}</Button>
+        {!standalone && <Button variant="outline" onClick={() => { setOpened(!opened); setMessage(""); }}><KeyRound />{opened ? "Fechar área reservada" : "Acesso com chave"}</Button>}
       </div>
       {opened && <div className="mt-6">
         {access.isPending && <p className="text-muted-foreground" role="status">Verificando acesso…</p>}

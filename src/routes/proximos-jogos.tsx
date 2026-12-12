@@ -2,9 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { ArrowLeft, CalendarDays, Clock, MapPin, Ticket, Trophy } from "lucide-react";
+import { ArrowLeft, KeyRound, CalendarDays, Clock, MapPin, Ticket, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GamesManager } from "@/components/games-manager";
 import { listGames } from "@/lib/games.functions";
 import { gameDate, gameTime, squads } from "@/lib/games-schema";
 import escudo from "@/assets/escudo-do-time.png.asset.json";
@@ -48,7 +47,7 @@ function UpcomingGames() {
         {game.notes && <p className="mt-6 whitespace-pre-wrap break-words border-t border-border pt-4 text-sm text-muted-foreground">{game.notes}</p>}
       </article>)}</div>
       {(page > 0 || result.data?.hasMore) && <div className="mt-8 flex items-center justify-center gap-4"><Button variant="outline" disabled={page === 0 || result.isFetching} onClick={() => setPage(page - 1)}>Anterior</Button><span className="text-sm">Página {page + 1}</span><Button variant="outline" disabled={!result.data?.hasMore || result.isFetching} onClick={() => setPage(page + 1)}>Próxima</Button></div>}
-      <GamesManager />
+      <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8"><div><p className="font-semibold">Área da organização</p><p className="mt-1 text-sm text-muted-foreground">Acesso reservado aos responsáveis pela agenda.</p></div><Button asChild variant="outline"><Link to="/area-reservada"><KeyRound />Acesso com chave</Link></Button></div>
     </main>
     <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted-foreground">Associação Atlética Parnaíba Vôlei</footer>
   </div>;

@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AreaReservadaRouteImport } from './routes/area-reservada'
 import { Route as ProximosJogosRouteImport } from './routes/proximos-jogos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreaReservadaRoute = AreaReservadaRouteImport.update({
+  id: '/area-reservada',
+  path: '/area-reservada',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProximosJogosRoute = ProximosJogosRouteImport.update({
@@ -25,27 +31,31 @@ const ProximosJogosRoute = ProximosJogosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/area-reservada': typeof AreaReservadaRoute
   '/proximos-jogos': typeof ProximosJogosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/area-reservada': typeof AreaReservadaRoute
   '/proximos-jogos': typeof ProximosJogosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/area-reservada': typeof AreaReservadaRoute
   '/proximos-jogos': typeof ProximosJogosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/proximos-jogos'
+  fullPaths: '/' | '/area-reservada' | '/proximos-jogos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/proximos-jogos'
-  id: '__root__' | '/' | '/proximos-jogos'
+  to: '/' | '/area-reservada' | '/proximos-jogos'
+  id: '__root__' | '/' | '/area-reservada' | '/proximos-jogos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AreaReservadaRoute: typeof AreaReservadaRoute
   ProximosJogosRoute: typeof ProximosJogosRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/area-reservada': {
+      id: '/area-reservada'
+      path: '/area-reservada'
+      fullPath: '/area-reservada'
+      preLoaderRoute: typeof AreaReservadaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proximos-jogos': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AreaReservadaRoute: AreaReservadaRoute,
   ProximosJogosRoute: ProximosJogosRoute,
 }
 export const routeTree = rootRouteImport
