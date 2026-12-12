@@ -21,7 +21,8 @@ export const listGames = createServerFn({ method: "GET" })
       headers.set("apikey", key);
       return fetch(input, { ...init, headers });
     } } });
-    let query = client.from("upcoming_games").select("id,opponent,squad,starts_at,venue,city,competition,address,admission,notes,status,updated_at");
+    const db = data.management ? (await import("@/integrations/supabase/client.server")).supabaseAdmin : client;
+    let query = db.from("upcoming_games").select("id,opponent,squad,starts_at,venue,city,competition,address,admission,notes,status,updated_at");
     if (!data.management) query = query.gte("starts_at", new Date().toISOString());
     if (data.squad) query = query.eq("squad", data.squad);
     const { data: rows, error } = await query.order("starts_at", { ascending: !data.management }).order("id").range(data.page * 20, data.page * 20 + 20);

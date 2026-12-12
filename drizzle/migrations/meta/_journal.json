@@ -8,6 +8,13 @@
       "when": 1796952005794,
       "tag": "0000_create_upcoming_games",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797037117519,
+      "tag": "0001_restrict_public_games_to_upcoming",
+      "breakpoints": true
     }
   ]
 }
