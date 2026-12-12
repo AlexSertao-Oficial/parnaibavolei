@@ -33,3 +33,5 @@ use the editor.
 - Keep game validation and Fortaleza-time formatting in a shared client-safe schema module so forms and server actions agree.
 - Store fixtures in Lovable Cloud; expose read-only public queries and validate the encrypted shared-key session inside every management action before privileged writes.
 - Keep the game access key server-only; deny edits until configured, rate-limit unlock attempts durably, and invalidate sessions after key rotation or expiration.
+
+- Roster data lives in src/lib/elenco.ts; game cards pick a player via atletaDoJogo (rotates within the squad, prefers players with photos) so the roster and schedule stay in sync.
