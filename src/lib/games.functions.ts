@@ -39,8 +39,9 @@ export const getGamesAccess = createServerFn({ method: "GET" }).handler(async ()
 export const unlockGames = createServerFn({ method: "POST" })
   .inputValidator((input) => accessKeySchema.parse(input))
   .handler(async ({ data }) => {
-    const expected = process.env['GAMES_ACCESS_KEY'];
-    if (!expected) return { ok: false, message: "O acesso reservado ainda não foi ativado." };
+    const regularKey = process.env['GAMES_ACCESS_KEY'];
+    const adminKey = process.env['GAMES_ADMIN_KEY'];
+    if (!regularKey && !adminKey) return { ok: false, message: "O acesso reservado ainda não foi ativado." };
     const { createHash } = await import("node:crypto");
     const { getRequestIP, setResponseHeader } = await import("@tanstack/react-start/server");
     setResponseHeader("Cache-Control", "no-store");
@@ -49,13 +50,17 @@ export const unlockGames = createServerFn({ method: "POST" })
     const { data: allowed, error } = await supabaseAdmin.rpc("consume_game_access_attempt", { p_client_hash: clientHash });
     if (error || !allowed) return { ok: false, message: "Não foi possível entrar. Aguarde 15 minutos e tente novamente." };
     const { keyMatches, openGamesSession } = await import("./games-access.server");
-    if (!keyMatches(data.key, expected)) return { ok: false, message: "Chave inválida." };
-    await openGamesSession(expected);
-    return { ok: true, message: "Acesso autorizado." };
+    const role = adminKey && keyMatches(data.key, adminKey)
+      ? "admin" as const
+      : regularKey && keyMatches(data.key, regularKey)
+        ? "member" as const
+        : null;
+    if (!role) return { ok: false, message: "Chave inválida." };
+    return openGamesSession(role === "admin" ? adminKey! : regularKey!, role);
   });
 export const lockGames = createServerFn({ method: "POST" }).handler(async () => {
-  const { gamesSession } = await import("./games-access.server");
-  await (await gamesSession()).clear();
+  const { lockGamesSession } = await import("./games-access.server");
+  await lockGamesSession();
   return { ok: true };
 });
 export const saveGame = createServerFn({ method: "POST" })
@@ -80,5 +85,33 @@ export const deleteGame = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("upcoming_games").delete().eq("id", data.id);
     if (error) throw new Error("Não foi possível excluir o jogo.");
+    return { ok: true };
+  });
+export const listGameAccessMembers = createServerFn({ method: "GET" }).handler(async () => {
+  const { setResponseHeader } = await import("@tanstack/react-start/server");
+  setResponseHeader("Cache-Control", "no-store");
+  const { requireGamesAdmin } = await import("./games-access.server");
+  await requireGamesAdmin();
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("game_access_members")
+    .select("id, slot, created_at, last_seen_at")
+    .eq("role", "member")
+    .order("slot");
+  if (error) throw new Error("Não foi possível carregar os acessos.");
+  return { members: data ?? [] };
+});
+export const revokeGameAccessMember = createServerFn({ method: "POST" })
+  .inputValidator((input) => gameIdSchema.parse(input))
+  .handler(async ({ data }) => {
+    const { requireGamesAdmin } = await import("./games-access.server");
+    await requireGamesAdmin();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("game_access_members")
+      .delete()
+      .eq("id", data.id)
+      .eq("role", "member");
+    if (error) throw new Error("Não foi possível liberar esta vaga.");
     return { ok: true };
   });

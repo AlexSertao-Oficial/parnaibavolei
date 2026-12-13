@@ -33,6 +33,34 @@ export type Database = {
         }
         Relationships: []
       }
+      game_access_members: {
+        Row: {
+          created_at: string
+          device_hash: string
+          id: string
+          last_seen_at: string
+          role: string
+          slot: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device_hash: string
+          id?: string
+          last_seen_at?: string
+          role: string
+          slot?: number | null
+        }
+        Update: {
+          created_at?: string
+          device_hash?: string
+          id?: string
+          last_seen_at?: string
+          role?: string
+          slot?: number | null
+        }
+        Relationships: []
+      }
       upcoming_games: {
         Row: {
           address: string
@@ -87,6 +115,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_game_access: {
+        Args: { p_device_hash: string; p_role: string }
+        Returns: {
+          member_id: string
+          member_slot: number
+        }[]
+      }
       consume_game_access_attempt: {
         Args: { p_client_hash: string }
         Returns: boolean

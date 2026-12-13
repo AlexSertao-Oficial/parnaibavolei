@@ -17,6 +17,12 @@ export const gameSchema = z.object({
 export const saveGameSchema = gameSchema.extend({ id: z.uuid().optional() });
 export const gameIdSchema = z.object({ id: z.uuid() });
 export const accessKeySchema = z.object({ key: z.string().min(1).max(256) });
+export const gameAccessRoles = ["member", "admin"] as const;
+export type GameAccessRole = (typeof gameAccessRoles)[number];
+export const gameAccessLimits: Record<GameAccessRole, number> = { member: 3, admin: 1 };
+export function gameAccessFull(role: GameAccessRole, activeCount: number) {
+  return activeCount >= gameAccessLimits[role];
+}
 export const gamesListSchema = z.object({ page: z.number().int().min(0).max(1000).default(0), management: z.boolean().default(false), squad: z.enum(squads).optional() });
 export type GameInput = z.infer<typeof gameSchema>;
 export type Game = GameInput & { id: string; updated_at: string };

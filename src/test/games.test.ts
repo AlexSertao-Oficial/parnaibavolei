@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema } from "@/lib/games-schema";
+import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema, gameAccessFull, gameAccessLimits } from "@/lib/games-schema";
 import { keyMatches, validGamesSession } from "@/lib/games-access.server";
 
 const fixture = { opponent: "Equipe visitante", squad: "Feminino", starts_at: "2027-01-10T18:00:00-03:00", venue: "Ginásio", city: "Parnaíba / PI", status: "Confirmado" };
@@ -26,22 +26,33 @@ describe("Upcoming game data", () => {
 });
 describe("Reserved game access", () => {
   const expected = "test-only-access-value";
-  const fingerprint = createHash("sha256").update(expected).digest("hex");
-  it("rejects a different key", () => {
+  const fingerprint = createHash("sha256").update(expected.toUpperCase()).digest("hex");
+  const verifiedSession = { fingerprint, expires: 2000, memberId: "member-id", deviceId: "device-id", role: "member" as const };
+  it("accepts either key with uppercase or lowercase letters", () => {
+    expect(keyMatches(expected.toLowerCase(), expected.toUpperCase())).toBe(true);
+    expect(keyMatches(expected.toUpperCase(), expected.toLowerCase())).toBe(true);
     expect(keyMatches("incorrect", expected)).toBe(false);
-    expect(keyMatches(expected, expected)).toBe(true);
+  });
+  it("allows exactly three team devices and one administrator device", () => {
+    expect(gameAccessLimits.member).toBe(3);
+    expect(gameAccessFull("member", 2)).toBe(false);
+    expect(gameAccessFull("member", 3)).toBe(true);
+    expect(gameAccessLimits.admin).toBe(1);
+    expect(gameAccessFull("admin", 0)).toBe(false);
+    expect(gameAccessFull("admin", 1)).toBe(true);
   });
   it("denies all access before the owner configures a key", () => {
-    expect(validGamesSession({ fingerprint, expires: 2000 }, undefined, 1000)).toBe(false);
+    expect(validGamesSession(verifiedSession, undefined, 1000)).toBe(false);
   });
-  it("requires a verified session for management", () => {
+  it("requires a verified member and device for management", () => {
     expect(validGamesSession({}, expected, 1000)).toBe(false);
-    expect(validGamesSession({ fingerprint, expires: 2000 }, expected, 1000)).toBe(true);
+    expect(validGamesSession({ fingerprint, expires: 2000 }, expected, 1000)).toBe(false);
+    expect(validGamesSession(verifiedSession, expected, 1000)).toBe(true);
   });
   it("rejects expired sessions", () => {
-    expect(validGamesSession({ fingerprint, expires: 1000 }, expected, 1000)).toBe(false);
+    expect(validGamesSession({ ...verifiedSession, expires: 1000 }, expected, 1000)).toBe(false);
   });
   it("revokes sessions when the key changes", () => {
-    expect(validGamesSession({ fingerprint, expires: 2000 }, "rotated-test-value", 1000)).toBe(false);
+    expect(validGamesSession(verifiedSession, "rotated-test-value", 1000)).toBe(false);
   });
 });

@@ -7,7 +7,13 @@
 - [x] Revisar a gramática dos textos do site, sem alterar os fatos e os contatos oficiais.
 - [x] Conferir a seção Contato no computador e no celular e verificar os testes existentes.
 # Agenda de próximos jogos
-- [ ] Criar página de agenda com local, data, elenco e adversário.
-- [ ] Criar cadastro e edição protegidos por chave, com dados compartilhados.
-- [ ] Verificar agenda e restrição de acesso.
-- [ ] Ativar e testar acesso autorizado quando o usuário fornecer a chave.
+- [x] Criar página de agenda com local, data, elenco e adversário.
+- [x] Criar cadastro e edição protegidos por chave, com dados compartilhados.
+- [x] Verificar agenda e restrição de acesso.
+- [x] Ativar e testar acesso autorizado quando o usuário fornecer a chave.
+
+# Controle de acessos à área reservada
+- [x] Limitar a chave da equipe a três navegadores ou dispositivos.
+- [x] Criar acesso único de administrador, com gerenciamento das vagas e dos jogos.
+- [x] Aceitar as duas chaves em letras maiúsculas ou minúsculas.
+- [x] Testar limites, permissões e funcionamento da área reservada.

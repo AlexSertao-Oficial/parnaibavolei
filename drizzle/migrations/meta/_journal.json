@@ -15,6 +15,20 @@
       "when": 1797037117519,
       "tag": "0001_restrict_public_games_to_upcoming",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797124482554,
+      "tag": "0002_limit_game_access_and_add_administrator",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797124559850,
+      "tag": "0003_allow_single_admin_to_change_device",
+      "breakpoints": true
     }
   ]
 }
