@@ -19,6 +19,6 @@
 - [x] Testar limites, permissões e funcionamento da área reservada.
 
 # Identificação e saída da área reservada
-- [ ] Exigir o nome dos membros e mostrá-lo ao administrador.
-- [ ] Confirmar a saída somente do administrador e liberar sua vaga ao confirmar.
-- [ ] Testar identificação, cancelamento e liberação de vaga.
+- [x] Exigir o nome dos membros e mostrá-lo ao administrador.
+- [x] Confirmar a saída somente do administrador e liberar sua vaga ao confirmar.
+- [x] Testar identificação, cancelamento e liberação de vaga.
