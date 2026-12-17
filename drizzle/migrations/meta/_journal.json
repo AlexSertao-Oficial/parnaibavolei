@@ -29,6 +29,13 @@
       "when": 1797124559850,
       "tag": "0003_allow_single_admin_to_change_device",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797530128039,
+      "tag": "0004_add_game_access_member_name",
+      "breakpoints": true
     }
   ]
 }

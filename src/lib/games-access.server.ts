@@ -1,6 +1,6 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { useSession } from "@tanstack/react-start/server";
-import { gameAccessFull, type GameAccessRole } from "./games-schema";
+import { gameAccessFull, releasesGameSeatOnLogout, type GameAccessRole } from "./games-schema";
 
 const sessionSeconds = 60 * 60 * 24 * 30;
 type GamesSession = {
@@ -85,7 +85,7 @@ export async function requireGamesAdmin() {
   if (access.role !== "admin") throw new Error("Somente o administrador pode gerenciar os acessos.");
   return access;
 }
-export async function openGamesSession(expected: string, role: GameAccessRole) {
+export async function openGamesSession(expected: string, role: GameAccessRole, name: string) {
   const session = await gamesSession();
   const deviceId = session.data.deviceId ?? randomUUID();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -103,6 +103,12 @@ export async function openGamesSession(expected: string, role: GameAccessRole) {
         : "O acesso de administrador já está vinculado a um dispositivo.",
     };
   }
+  if (role === "member") {
+    const { error: nameError } = await supabaseAdmin.from("game_access_members")
+      .update({ display_name: name }).eq("id", member.member_id).eq("role", "member")
+      .eq("device_hash", digest(deviceId).toString("hex"));
+    if (nameError) throw new Error("Não foi possível registrar seu nome. Tente novamente.");
+  }
   await session.update({
     fingerprint: digest(normalizeAccessKey(expected)).toString("hex"),
     expires: Date.now() + sessionSeconds * 1000,
@@ -115,5 +121,19 @@ export async function openGamesSession(expected: string, role: GameAccessRole) {
 export async function lockGamesSession() {
   const session = await gamesSession();
   const deviceId = session.data.deviceId;
-  await session.update(deviceId ? { deviceId } : {});
+  if (releasesGameSeatOnLogout(session.data.role)) {
+    await requireGamesAdmin();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("game_access_members").delete()
+      .eq("id", session.data.memberId!).eq("role", "admin")
+      .eq("device_hash", digest(deviceId!).toString("hex"));
+    if (error) throw new Error("Não foi possível liberar sua vaga. Tente novamente.");
+  }
+  await session.update(data => {
+    delete data.fingerprint;
+    delete data.expires;
+    delete data.memberId;
+    delete data.role;
+    return deviceId ? { deviceId } : {};
+  });
 }

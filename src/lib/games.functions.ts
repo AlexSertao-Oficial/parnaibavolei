@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { accessKeySchema, gameIdSchema, gamesListSchema, saveGameSchema } from "./games-schema";
+import { accessKeySchema, gameMemberNameSchema, gameIdSchema, gamesListSchema, saveGameSchema } from "./games-schema";
 import type { Database } from "@/integrations/supabase/types";
 
 export const listGames = createServerFn({ method: "GET" })
@@ -56,7 +56,9 @@ export const unlockGames = createServerFn({ method: "POST" })
         ? "member" as const
         : null;
     if (!role) return { ok: false, message: "Chave inválida." };
-    return openGamesSession(role === "admin" ? adminKey! : regularKey!, role);
+    const name = gameMemberNameSchema.safeParse(data.name);
+    if (role === "member" && !name.success) return { ok: false, message: "Informe seu nome para entrar com a chave da equipe." };
+    return openGamesSession(role === "admin" ? adminKey! : regularKey!, role, name.success ? name.data : "");
   });
 export const lockGames = createServerFn({ method: "POST" }).handler(async () => {
   const { lockGamesSession } = await import("./games-access.server");
@@ -95,7 +97,7 @@ export const listGameAccessMembers = createServerFn({ method: "GET" }).handler(a
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("game_access_members")
-    .select("id, slot, created_at, last_seen_at")
+    .select("id, slot, display_name, created_at, last_seen_at")
     .eq("role", "member")
     .order("slot");
   if (error) throw new Error("Não foi possível carregar os acessos.");

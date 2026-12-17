@@ -17,3 +17,8 @@
 - [x] Criar acesso único de administrador, com gerenciamento das vagas e dos jogos.
 - [x] Aceitar as duas chaves em letras maiúsculas ou minúsculas.
 - [x] Testar limites, permissões e funcionamento da área reservada.
+
+# Identificação e saída da área reservada
+- [ ] Exigir o nome dos membros e mostrá-lo ao administrador.
+- [ ] Confirmar a saída somente do administrador e liberar sua vaga ao confirmar.
+- [ ] Testar identificação, cancelamento e liberação de vaga.

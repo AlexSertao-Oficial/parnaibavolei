@@ -1,0 +1,2 @@
+ALTER TABLE public.game_access_members ADD COLUMN display_name text;
+ALTER TABLE public.game_access_members ADD CONSTRAINT game_access_display_name_length CHECK (display_name IS NULL OR char_length(btrim(display_name)) BETWEEN 1 AND 120);

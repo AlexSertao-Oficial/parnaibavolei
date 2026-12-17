@@ -37,6 +37,7 @@ export type Database = {
         Row: {
           created_at: string
           device_hash: string
+          display_name: string | null
           id: string
           last_seen_at: string
           role: string
@@ -46,6 +47,7 @@ export type Database = {
         Insert: {
           created_at?: string
           device_hash: string
+          display_name?: string | null
           id?: string
           last_seen_at?: string
           role: string
@@ -54,6 +56,7 @@ export type Database = {
         Update: {
           created_at?: string
           device_hash?: string
+          display_name?: string | null
           id?: string
           last_seen_at?: string
           role?: string

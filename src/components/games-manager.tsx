@@ -5,6 +5,7 @@ import { KeyRound, LogOut, Plus, Save, Pencil, Trash2, X, ShieldCheck, UsersRoun
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { gameSchema, squads, gameStatuses, gameDate, localGameDate, gameAccessLimits, type Game } from "@/lib/games-schema";
 import { getGamesAccess, unlockGames, lockGames, listGames, saveGame, deleteGame, listGameAccessMembers, revokeGameAccessMember } from "@/lib/games.functions";
 
@@ -21,6 +22,8 @@ export function GamesManager({ standalone = false }: { standalone?: boolean }) {
   const revokeFn = useServerFn(revokeGameAccessMember);
   const [opened, setOpened] = useState(standalone);
   const [key, setKey] = useState("");
+  const [name, setName] = useState("");
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<Game | null>(null);
@@ -36,7 +39,7 @@ export function GamesManager({ standalone = false }: { standalone?: boolean }) {
 
   async function unlock(event: FormEvent) {
     event.preventDefault(); setBusy(true); setMessage("");
-    try { const result = await unlockFn({ data: { key } }); setMessage(result.message); setKey(""); if (result.ok) await access.refetch(); }
+    try { const result = await unlockFn({ data: { key, name } }); setMessage(result.message); setKey(""); if (result.ok) { setName(""); await access.refetch(); } }
     catch { setMessage("Não foi possível entrar. Tente novamente."); }
     finally { setBusy(false); }
   }
@@ -47,7 +50,7 @@ export function GamesManager({ standalone = false }: { standalone?: boolean }) {
       await lockFn();
       queryClient.removeQueries({ queryKey: ["games-management"] });
       queryClient.removeQueries({ queryKey: ["game-access-members"] });
-      setFormOpen(false); setEditing(null); setMessage(""); await access.refetch();
+      setLogoutOpen(false); setFormOpen(false); setEditing(null); setMessage(""); await access.refetch();
     } catch { setMessage("Não foi possível sair. Tente novamente."); }
     finally { setBusy(false); }
   }
@@ -104,16 +107,25 @@ export function GamesManager({ standalone = false }: { standalone?: boolean }) {
           {!access.data.configured && <p className="text-sm text-muted-foreground">O acesso reservado ainda não foi ativado.</p>}
           {access.data.seatsFull && <p className="text-sm text-muted-foreground">As três vagas da equipe estão ocupadas. Novos dispositivos não podem entrar com a chave da equipe; quem já tem uma vaga e o administrador ainda podem acessar.</p>}
           <label className="block text-sm font-semibold">Chave de acesso<Input className="mt-2" type="password" autoComplete="current-password" value={key} maxLength={256} required disabled={!access.data.configured || busy} onChange={e => setKey(e.target.value)} /></label>
+          <label className="block text-sm font-semibold">Seu nome<Input className="mt-2" autoComplete="name" value={name} maxLength={120} disabled={!access.data.configured || busy} onChange={e => setName(e.target.value)} /></label>
+          <p className="text-sm text-muted-foreground">Obrigatório para a equipe. Seu nome será mostrado somente ao administrador. O administrador pode deixar este campo vazio.</p>
           <Button type="submit" disabled={!access.data.configured || busy}><KeyRound />{busy ? "Entrando…" : "Entrar"}</Button>
         </form>}
         {authorized && <>
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <Button disabled={busy} onClick={() => { setEditing(null); setFormOpen(true); setMessage(""); }}><Plus />Cadastrar jogo</Button>
-            <Button variant="outline" disabled={busy} onClick={logout}><LogOut />Sair</Button>
+            <Button variant="outline" disabled={busy} onClick={() => isAdmin ? setLogoutOpen(true) : void logout()}><LogOut />Sair</Button>
             <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm font-semibold">
               {isAdmin ? <><ShieldCheck className="size-4" />Administrador</> : <><UsersRound className="size-4" />Acesso {access.data?.slot} de {gameAccessLimits.member}</>}
             </span>
           </div>
+          {isAdmin && <AlertDialog open={logoutOpen} onOpenChange={setLogoutOpen}>
+            <AlertDialogContent>
+              <AlertDialogHeader><AlertDialogTitle>Deseja realmente sair?</AlertDialogTitle><AlertDialogDescription>Ao confirmar, você será desconectado e sua vaga de administrador será liberada. Se cancelar, seu acesso e o formulário permanecerão como estão.</AlertDialogDescription></AlertDialogHeader>
+              <AlertDialogFooter><AlertDialogCancel disabled={busy}>Não, continuar</AlertDialogCancel><Button disabled={busy} onClick={() => void logout()}>{busy ? "Saindo…" : "Sim, sair e liberar vaga"}</Button></AlertDialogFooter>
+              {message && <p role="alert" className="text-sm">{message}</p>}
+            </AlertDialogContent>
+          </AlertDialog>}
           {isAdmin && <section className="mb-8 rounded-lg border border-border p-5" aria-labelledby="access-title">
             <h2 id="access-title" className="font-display text-3xl">Acessos da equipe</h2>
             <p className="mt-2 text-sm text-muted-foreground">Somente o administrador pode ver e liberar estas vagas. Ao liberar, o dispositivo anterior perde o acesso.</p>
@@ -123,7 +135,7 @@ export function GamesManager({ standalone = false }: { standalone?: boolean }) {
               {Array.from({ length: gameAccessLimits.member }, (_, index) => index + 1).map(slot => {
                 const member = members.data.members.find(item => item.slot === slot);
                 return <div key={slot} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <div><p className="font-semibold">Acesso {slot}</p><p className="text-sm text-muted-foreground">{member ? "Vaga ocupada por um dispositivo" : "Vaga livre"}</p></div>
+                  <div className="min-w-0"><p className="font-semibold">Acesso {slot}</p><p className="break-words text-sm text-muted-foreground">{member ? member.display_name || "Nome ainda não informado" : "Vaga livre"}</p></div>
                   {member && (revoking === member.id ? <div className="flex flex-wrap items-center gap-2"><span className="text-sm">Liberar esta vaga?</span><Button variant="destructive" disabled={busy} onClick={() => revoke(member.id)}>Liberar</Button><Button variant="outline" disabled={busy} onClick={() => setRevoking(null)}>Cancelar</Button></div> : <Button variant="outline" disabled={busy} onClick={() => setRevoking(member.id)}>Liberar acesso</Button>)}
                 </div>;
               })}

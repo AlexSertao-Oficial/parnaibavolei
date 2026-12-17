@@ -16,9 +16,13 @@ export const gameSchema = z.object({
 });
 export const saveGameSchema = gameSchema.extend({ id: z.uuid().optional() });
 export const gameIdSchema = z.object({ id: z.uuid() });
-export const accessKeySchema = z.object({ key: z.string().min(1).max(256) });
+export const accessKeySchema = z.object({ key: z.string().min(1).max(256), name: z.string().trim().max(120).default("") });
+export const gameMemberNameSchema = z.string().trim().min(1, "Informe seu nome para entrar com a chave da equipe.").max(120);
 export const gameAccessRoles = ["member", "admin"] as const;
 export type GameAccessRole = (typeof gameAccessRoles)[number];
+export function releasesGameSeatOnLogout(role: GameAccessRole | undefined) {
+  return role === "admin";
+}
 export const gameAccessLimits: Record<GameAccessRole, number> = { member: 3, admin: 1 };
 export function gameAccessFull(role: GameAccessRole, activeCount: number) {
   return activeCount >= gameAccessLimits[role];

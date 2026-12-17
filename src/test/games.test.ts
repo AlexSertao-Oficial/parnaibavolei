@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema, gameAccessFull, gameAccessLimits } from "@/lib/games-schema";
+import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema, gameAccessFull, gameAccessLimits, gameMemberNameSchema, releasesGameSeatOnLogout } from "@/lib/games-schema";
 import { keyMatches, validGamesSession } from "@/lib/games-access.server";
 
 const fixture = { opponent: "Equipe visitante", squad: "Feminino", starts_at: "2027-01-10T18:00:00-03:00", venue: "Ginásio", city: "Parnaíba / PI", status: "Confirmado" };
@@ -25,6 +25,17 @@ describe("Upcoming game data", () => {
   });
 });
 describe("Reserved game access", () => {
+  it("requires a nonblank team member name and trims it", () => {
+    expect(gameMemberNameSchema.safeParse("").success).toBe(false);
+    expect(gameMemberNameSchema.safeParse("   ").success).toBe(false);
+    expect(gameMemberNameSchema.parse("  Responsável da equipe  ")).toBe("Responsável da equipe");
+    expect(gameMemberNameSchema.safeParse("a".repeat(121)).success).toBe(false);
+  });
+  it("releases the seat only when an administrator logs out", () => {
+    expect(releasesGameSeatOnLogout("admin")).toBe(true);
+    expect(releasesGameSeatOnLogout("member")).toBe(false);
+    expect(releasesGameSeatOnLogout(undefined)).toBe(false);
+  });
   const expected = "test-only-access-value";
   const fingerprint = createHash("sha256").update(expected.toUpperCase()).digest("hex");
   const verifiedSession = { fingerprint, expires: 2000, memberId: "member-id", deviceId: "device-id", role: "member" as const };
