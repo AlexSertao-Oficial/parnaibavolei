@@ -22,3 +22,8 @@
 - [x] Exigir o nome dos membros e mostrá-lo ao administrador.
 - [x] Confirmar a saída somente do administrador e liberar sua vaga ao confirmar.
 - [x] Testar identificação, cancelamento e liberação de vaga.
+
+# Eventos e resultados do clube
+- [x] Corrigir a descrição do Parnaíba Open e incluir os cinco eventos organizados.
+- [x] Destacar as colocações mais recentes no Campeonato Piauiense Adulto, preservando campanhas históricas.
+- [x] Conferir os textos no computador e no celular.

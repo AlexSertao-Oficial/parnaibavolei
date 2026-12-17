@@ -85,9 +85,16 @@ const historia = [
   },
   {
     ano: "Nov 2026",
-    t: "Primeiro torneio de praia organizado pelo clube.",
-    d: "I Parnaíba Open de Vôlei de Praia, na Arena 1505 Beach. Campeãs: Dandara Diniz e Karyn Victoria (MA).",
+    t: "1º Parnaíba Open de Vôlei de Praia.",
+    d: "Realizado na Arena 1505 Beach. Campeãs: Dandara Diniz e Karyn Victoria (MA).",
   },
+];
+const eventosOrganizados = [
+  { t: "Divas", d: "Campeonato exclusivo para mulheres, realizado anualmente em março. Em 2027, será a 4ª edição." },
+  { t: "OpenZaaze de Vôlei de Praia", d: "Campeonato de vôlei de praia organizado pelo clube." },
+  { t: "Copa Parnaibana de Vôlei de Quadra", d: "Competição de vôlei de quadra organizada pelo clube." },
+  { t: "1º Parnaíba Open de Vôlei de Praia", d: "Evento de vôlei de praia organizado pela AAPV." },
+  { t: "1º Open Ilhagrandense de Futevôlei", d: "Evento de futevôlei organizado pelo clube." },
 ];
 
 function FotoAtleta({ src, nome }: { src: string | undefined; nome: string }) {
@@ -246,6 +253,21 @@ function Index() {
 
       <section id="jogos" className="mx-auto max-w-6xl px-6 py-24">
         <Titulo k="Campanhas" t="Jogos e resultados" />
+        <div className="mb-10">
+          <h3 className="text-xl font-semibold">Últimos jogos</h3>
+          <p className="mt-2 text-muted-foreground">A competição mais recente foi o Campeonato Piauiense de Vôlei de Quadra Adulto.</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="rounded-lg border border-primary bg-card p-6">
+              <p className="font-semibold">Masculino</p>
+              <p className="mt-2 font-display text-4xl text-primary">3º lugar</p>
+            </div>
+            <div className="rounded-lg border border-primary bg-card p-6">
+              <p className="font-semibold">Feminino</p>
+              <p className="mt-2 font-display text-4xl text-primary">4º lugar</p>
+            </div>
+          </div>
+        </div>
+        <h3 className="mb-4 text-xl font-semibold">Campanhas anteriores</h3>
         <div className="grid gap-4 md:grid-cols-2">
           {campanhas.map((c) => (
             <div key={c.ano} className="rounded-lg border border-border bg-card p-6">
@@ -349,6 +371,17 @@ function Index() {
               <p className="mt-1 text-sm text-muted-foreground">{h.d}</p>
             </div>
           ))}
+          <div className="pt-3">
+            <h3 className="text-xl font-semibold">Eventos organizados pelo clube</h3>
+            <ul className="mt-5 space-y-5">
+              {eventosOrganizados.map((evento) => (
+                <li key={evento.t} className="border-b border-border pb-5">
+                  <p className="text-lg font-semibold text-primary">{evento.t}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{evento.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
