@@ -1,6 +1,6 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { useSession } from "@tanstack/react-start/server";
-import { gameAccessFull, releasesGameSeatOnLogout, type GameAccessRole } from "./games-schema";
+import { gameAccessFull, showGameOrganization, releasesGameSeatOnLogout, type GameAccessRole } from "./games-schema";
 
 const sessionSeconds = 60 * 60 * 24 * 30;
 type GamesSession = {
@@ -16,6 +16,7 @@ export type GamesAccessState = {
   role: GameAccessRole | null;
   slot: number | null;
   seatsFull: boolean;
+  organizationVisible: boolean;
 };
 function digest(value: string) {
   return createHash("sha256").update(value, "utf8").digest();
@@ -52,19 +53,23 @@ export async function gamesAccess(): Promise<GamesAccessState> {
   const regularKey = process.env['GAMES_ACCESS_KEY'];
   const adminKey = process.env['GAMES_ADMIN_KEY'];
   const configured = Boolean(regularKey || adminKey);
-  const anonymous: GamesAccessState = { configured, authorized: false, role: null, slot: null, seatsFull: false };
+  const anonymous: GamesAccessState = { configured, authorized: false, role: null, slot: null, seatsFull: false, organizationVisible: false };
   if (!configured) return anonymous;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count } = await supabaseAdmin
-    .from("game_access_members")
-    .select("id", { count: "exact", head: true })
-    .eq("role", "member");
-  const seatsFull = gameAccessFull("member", count ?? 0);
+  const [members, admins] = await Promise.all([
+    supabaseAdmin.from("game_access_members").select("id", { count: "exact", head: true }).eq("role", "member"),
+    supabaseAdmin.from("game_access_members").select("id", { count: "exact", head: true }).eq("role", "admin"),
+  ]);
+  if (members.error || admins.error || members.count === null || admins.count === null) {
+    throw new Error("Não foi possível verificar as vagas de acesso.");
+  }
+  const seatsFull = gameAccessFull("member", members.count);
+  const organizationVisible = showGameOrganization(false, members.count, admins.count);
   const session = await gamesSession();
   const role = session.data.role;
   const expected = role === "admin" ? adminKey : role === "member" ? regularKey : undefined;
-  if (!role || !validGamesSession(session.data, expected)) return { ...anonymous, seatsFull };
+  if (!role || !validGamesSession(session.data, expected)) return { ...anonymous, seatsFull, organizationVisible };
 
   const { data: member } = await supabaseAdmin
     .from("game_access_members")
@@ -72,8 +77,8 @@ export async function gamesAccess(): Promise<GamesAccessState> {
     .eq("id", session.data.memberId!)
     .eq("role", role)
     .maybeSingle();
-  if (!member) return { ...anonymous, seatsFull };
-  return { configured, authorized: true, role, slot: member.slot, seatsFull };
+  if (!member) return { ...anonymous, seatsFull, organizationVisible };
+  return { configured, authorized: true, role, slot: member.slot, seatsFull, organizationVisible: true };
 }
 export async function requireGamesAccess() {
   const access = await gamesAccess();

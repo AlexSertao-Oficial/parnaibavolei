@@ -27,3 +27,8 @@
 - [x] Corrigir a descrição do Parnaíba Open e incluir os cinco eventos organizados.
 - [x] Destacar as colocações mais recentes no Campeonato Piauiense Adulto, preservando campanhas históricas.
 - [x] Conferir os textos no computador e no celular.
+
+# Transparência e visibilidade da organização
+- [x] Acrescentar a aprovação para captação de recursos Siespi 2026 na Transparência.
+- [x] Exibir a área da organização conforme vagas livres ou acesso já autorizado.
+- [x] Testar os quatro cenários de vagas e conferir as alterações no navegador.

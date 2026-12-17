@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema, gameAccessFull, gameAccessLimits, gameMemberNameSchema, releasesGameSeatOnLogout } from "@/lib/games-schema";
+import { gameSchema, gameDate, gameTime, localGameDate, saveGameSchema, gameAccessFull, gameAccessLimits, gameMemberNameSchema, releasesGameSeatOnLogout, showGameOrganization } from "@/lib/games-schema";
 import { keyMatches, validGamesSession } from "@/lib/games-access.server";
 
 const fixture = { opponent: "Equipe visitante", squad: "Feminino", starts_at: "2027-01-10T18:00:00-03:00", venue: "Ginásio", city: "Parnaíba / PI", status: "Confirmado" };
@@ -25,6 +25,18 @@ describe("Upcoming game data", () => {
   });
 });
 describe("Reserved game access", () => {
+  it("hides the organization area from visitors when all four seats are occupied", () => {
+    expect(showGameOrganization(false, 3, 1)).toBe(false);
+  });
+  it("shows the organization area when at least one team seat is free", () => {
+    expect(showGameOrganization(false, 2, 1)).toBe(true);
+  });
+  it("shows the organization area when the administrator seat is free", () => {
+    expect(showGameOrganization(false, 3, 0)).toBe(true);
+  });
+  it("keeps the organization area visible to authorized users with all seats occupied", () => {
+    expect(showGameOrganization(true, 3, 1)).toBe(true);
+  });
   it("requires a nonblank team member name and trims it", () => {
     expect(gameMemberNameSchema.safeParse("").success).toBe(false);
     expect(gameMemberNameSchema.safeParse("   ").success).toBe(false);

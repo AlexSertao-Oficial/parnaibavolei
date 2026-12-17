@@ -27,6 +27,9 @@ export const gameAccessLimits: Record<GameAccessRole, number> = { member: 3, adm
 export function gameAccessFull(role: GameAccessRole, activeCount: number) {
   return activeCount >= gameAccessLimits[role];
 }
+export function showGameOrganization(authorized: boolean, memberCount: number, adminCount: number) {
+  return authorized || !gameAccessFull("member", memberCount) || !gameAccessFull("admin", adminCount);
+}
 export const gamesListSchema = z.object({ page: z.number().int().min(0).max(1000).default(0), management: z.boolean().default(false), squad: z.enum(squads).optional() });
 export type GameInput = z.infer<typeof gameSchema>;
 export type Game = GameInput & { id: string; updated_at: string };

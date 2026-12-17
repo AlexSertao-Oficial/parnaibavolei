@@ -402,6 +402,10 @@ function Index() {
 
       <section id="transparencia" className="mx-auto max-w-6xl px-6 py-24">
         <Titulo k="Prestação pública" t="Transparência" />
+        <div className="mb-6 rounded-lg border border-primary bg-card p-6">
+          <p className="font-display text-3xl tracking-wide text-primary">Siespi 2026</p>
+          <p className="mt-2 text-muted-foreground">Projeto aprovado para Captação de Recursos via Lei de Incentivo ao Esporte Estadual - Siespi 2026.</p>
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
           {["Projetos e planos de trabalho", "Prestações de contas"].map((t) => (
             <div key={t} className="rounded-lg border border-border bg-card p-6">
