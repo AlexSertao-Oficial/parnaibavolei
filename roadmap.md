@@ -32,3 +32,8 @@
 - [x] Acrescentar a aprovação para captação de recursos Siespi 2026 na Transparência.
 - [x] Exibir a área da organização conforme vagas livres ou acesso já autorizado.
 - [x] Testar os quatro cenários de vagas e conferir as alterações no navegador.
+
+# Erro ao abrir Próximos jogos
+- [x] Verificar o clique e as respostas da agenda na prévia e no site publicado.
+- [x] Corrigir o aviso de itens repetidos na página inicial e acrescentar recuperação de falha da agenda.
+- [x] Conferir abertura, filtros e nova tentativa após falha no navegador.

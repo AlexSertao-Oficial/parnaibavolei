@@ -295,7 +295,7 @@ function Index() {
         <Titulo k="Experiência" t="Conquistas" />
         <ul className="grid gap-3 md:grid-cols-2">
           {conquistas.map((c) => (
-            <li key={c.t} className={`flex gap-4 rounded-lg border bg-card p-4 ${c.destaque ? "border-primary" : "border-border"}`}>
+            <li key={`${c.ano}-${c.t}`} className={`flex gap-4 rounded-lg border bg-card p-4 ${c.destaque ? "border-primary" : "border-border"}`}>
               <span className="w-16 shrink-0 font-display text-2xl text-primary">{c.ano}</span>
               <span className={c.destaque ? "font-semibold" : "text-muted-foreground"}>{c.t}</span>
             </li>

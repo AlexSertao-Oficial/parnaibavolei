@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery, useQuery, useQueryErrorResetBoundary, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { atletaDoJogo } from "@/lib/elenco";
@@ -21,7 +21,25 @@ export const Route = createFileRoute("/proximos-jogos")({
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: UpcomingGames,
+  pendingComponent: () => <main className="mx-auto max-w-6xl px-6 py-16"><p role="status">Carregando jogos…</p></main>,
+  errorComponent: GamesLoadError,
+  notFoundComponent: () => <main className="mx-auto max-w-6xl px-6 py-16"><h1 className="font-display text-4xl">Página não encontrada</h1><Button asChild className="mt-6"><Link to="/">Voltar ao site</Link></Button></main>,
 });
+function GamesLoadError({ reset }: { reset: () => void }) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const queryError = useQueryErrorResetBoundary();
+  return <main className="mx-auto max-w-6xl px-6 py-16">
+    <h1 className="font-display text-5xl">Próximos jogos</h1>
+    <p role="alert" className="mt-6 text-muted-foreground">Não foi possível carregar a agenda. Tente novamente.</p>
+    <div className="mt-6 flex flex-wrap gap-4"><Button onClick={() => {
+      queryError.reset();
+      queryClient.removeQueries({ queryKey: firstGames.queryKey, exact: true });
+      void router.invalidate();
+      reset();
+    }}>Tentar novamente</Button><Button asChild variant="outline"><Link to="/">Voltar ao site</Link></Button></div>
+  </main>;
+}
 function UpcomingGames() {
   const initial = useSuspenseQuery(firstGames);
   const listFn = useServerFn(listGames);
